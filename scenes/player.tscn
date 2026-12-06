@@ -11,29 +11,35 @@ size = Vector2(103, 26)
 radius = 43.416588
 
 [node name="Player" type="CharacterBody2D" unique_id=1791284013]
+slide_on_ceiling = false
 script = ExtResource("1_g2els")
 speed = 350.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=785683946]
+position = Vector2(0, 2.4511414)
 scale = Vector2(0.61202186, 0.6120218)
 texture = ExtResource("2_qhqgy")
+offset = Vector2(0, -143.88)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1701571676]
-position = Vector2(2.5, 80)
+position = Vector2(2.5, -5.5488586)
 shape = SubResource("RectangleShape2D_g2els")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1030324109]
+position = Vector2(0, -4.5488586)
 position_smoothing_enabled = true
 
 [node name="PivoFacao" type="Node2D" parent="." unique_id=1304811683]
+position = Vector2(0, -89)
 
 [node name="AreaFacao" type="Area2D" parent="PivoFacao" unique_id=2013548977]
+position = Vector2(3, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PivoFacao/AreaFacao" unique_id=1126250316]
-position = Vector2(75, 19)
+position = Vector2(75, -84)
 shape = SubResource("CircleShape2D_tx7wi")
 
 [node name="Golpe" type="Sprite2D" parent="PivoFacao/AreaFacao" unique_id=587357751]
-position = Vector2(73.5, 18)
+position = Vector2(73.5, -84.99999)
 scale = Vector2(0.7109375, 0.6875)
 texture = ExtResource("3_qhqgy")

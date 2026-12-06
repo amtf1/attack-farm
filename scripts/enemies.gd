@@ -14,9 +14,11 @@ var tempo_ataque: float = 0.0
 var morto: bool = false
 var celeiro: Node2D
 var jogador: Node2D
+var ataque_x: float  # distância da boca até o centro do lobo
 
 @onready var sprite = $Sprite2D
 @onready var area_ataque: Area2D = $AreaAtaque
+@onready var forma_ataque: CollisionShape2D = $AreaAtaque/CollisionShape2D
 
 
 func _ready():
@@ -24,6 +26,7 @@ func _ready():
 	add_to_group("inimigos")
 	celeiro = get_tree().get_first_node_in_group(grupo_celeiro)
 	jogador = get_tree().get_first_node_in_group("jogador")
+	ataque_x = abs(forma_ataque.position.x)
 
 
 # O alvo principal é o celeiro. Se o jogador chegar perto, o lobo vai atrás dele.
@@ -56,12 +59,21 @@ func _physics_process(delta: float) -> void:
 		var direcao = global_position.direction_to(alvo.global_position)
 		velocity = direcao * velocidade
 		if direcao.x != 0:
-			sprite.flip_h = direcao.x < 0
+			virar(direcao.x < 0)
 
 	move_and_slide()
 
 
-# Mesmo nome do jogador e do celeiro: o facão vai chamar inimigo.levar_dano(25)
+# Vira o desenho e leva a boca (área de ataque) pro mesmo lado
+func virar(olhando_esquerda: bool):
+	sprite.flip_h = olhando_esquerda
+	if olhando_esquerda:
+		forma_ataque.position.x = -ataque_x
+	else:
+		forma_ataque.position.x = ataque_x
+
+
+# Mesmo nome do jogador e do celeiro: o facão chama inimigo.levar_dano(25)
 func levar_dano(quantidade: int):
 	if morto:
 		return
