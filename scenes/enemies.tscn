@@ -4,23 +4,25 @@
 [ext_resource type="Texture2D" uid="uid://cfd8tvk3dytt4" path="res://assets/characters/enemie/lobo.png" id="2_ad2ka"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
-size = Vector2(236, 88)
+size = Vector2(236, 204.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tx7wi"]
-size = Vector2(177.5, 176.5)
+size = Vector2(230, 311.75)
 
 [node name="Inimigo" type="CharacterBody2D" unique_id=234708017]
 script = ExtResource("1_q4yn1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2109792485]
+position = Vector2(-36.5, -111.5)
 texture = ExtResource("2_ad2ka")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1791795085]
-position = Vector2(38, 68)
+position = Vector2(1.5, -101.75)
 shape = SubResource("RectangleShape2D_6bl4t")
 
 [node name="AreaAtaque" type="Area2D" parent="." unique_id=88693697]
+position = Vector2(-36.5, -111.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAtaque" unique_id=770450118]
-position = Vector2(144.25, 38.75)
+position = Vector2(153.5, 42.625)
 shape = SubResource("RectangleShape2D_tx7wi")

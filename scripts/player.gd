@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 signal vida_mudou(vida_atual, vida_maxima)
 signal jogador_morreu
+signal municao_mudou(municao)
+signal arma_mudou(arma)
 
 @export var speed: float = 200.0
 @export var vida_maxima: int = 100
@@ -11,20 +13,30 @@ signal jogador_morreu
 @export var dano_facao: int = 25
 @export var tempo_entre_golpes: float = 0.6
 
+@export_group("Pistola")
+@export var cena_bala: PackedScene          # arraste o bala.tscn aqui
+@export var municao_inicial: int = 24
+@export var tempo_entre_tiros: float = 0.4
+
 var vida_atual: int
 var invencivel: bool = false
 var morto: bool = false
 var tempo_golpe: float = 0.0
+var tempo_tiro: float = 0.0
+var municao: int
+var arma_atual: String = "facao"
 
 @onready var indicador = get_node_or_null("HealthBar")
 @onready var sprite = $Sprite2D
 @onready var pivo_facao: Node2D = $PivoFacao
 @onready var area_facao: Area2D = $PivoFacao/AreaFacao
 @onready var visual_golpe = get_node_or_null("PivoFacao/AreaFacao/Golpe")
+@onready var ponta_arma = get_node_or_null("PivoFacao/PontaArma")
 
 
 func _ready():
 	vida_atual = vida_maxima
+	municao = municao_inicial
 	add_to_group("jogador")
 	if indicador:
 		indicador.max_value = vida_maxima
@@ -35,15 +47,36 @@ func _physics_process(delta: float) -> void:
 	if morto:
 		return
 
+	# --- movimento ---
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	move_and_slide()
 
+	# --- mira ---
 	tempo_golpe -= delta
+	tempo_tiro -= delta
 	pivo_facao.look_at(get_global_mouse_position())
 
-	if Input.is_action_just_pressed("attack") and tempo_golpe <= 0:
-		golpear()
+	# --- troca de arma ---
+	if InputMap.has_action("weapon_1") and Input.is_action_just_pressed("weapon_1"):
+		trocar_arma("facao")
+	if InputMap.has_action("weapon_2") and Input.is_action_just_pressed("weapon_2"):
+		trocar_arma("pistola")
+
+	# --- ataque com a arma escolhida ---
+	if Input.is_action_just_pressed("attack"):
+		if arma_atual == "facao" and tempo_golpe <= 0:
+			golpear()
+		elif arma_atual == "pistola" and tempo_tiro <= 0:
+			atirar()
+
+
+func trocar_arma(nova_arma: String):
+	if arma_atual == nova_arma:
+		return
+	arma_atual = nova_arma
+	arma_mudou.emit(arma_atual)
+	print("Arma: ", arma_atual)
 
 
 func golpear():
@@ -57,6 +90,33 @@ func golpear():
 		visual_golpe.visible = true
 		await get_tree().create_timer(0.1).timeout
 		visual_golpe.visible = false
+
+
+func atirar():
+	if municao <= 0:
+		print("Sem munição!")
+		return
+	if cena_bala == null:
+		push_warning("Cena da bala não foi atribuída no Inspector do Player")
+		return
+
+	tempo_tiro = tempo_entre_tiros
+	municao -= 1
+	municao_mudou.emit(municao)
+
+	var origem = ponta_arma.global_position if ponta_arma else pivo_facao.global_position
+	var bala = cena_bala.instantiate()
+	get_tree().current_scene.add_child(bala)
+	bala.global_position = origem
+	bala.direcao = origem.direction_to(get_global_mouse_position())
+	bala.rotation = bala.direcao.angle()
+
+
+# o WaveManager chama isso pra dar munição a cada onda nova
+func ganhar_municao(quantidade: int):
+	municao += quantidade
+	municao_mudou.emit(municao)
+	print("Munição: ", municao)
 
 
 func levar_dano(quantidade: int):

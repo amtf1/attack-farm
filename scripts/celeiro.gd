@@ -25,6 +25,3 @@ func levar_dano(quant : int):
 	if vida_atual == 0:
 		celeiro_derrubado.emit()
 		print("Celeiro derrubado!")
-func _process(_delta):
-	if Input.is_action_just_pressed("levar_dano"):
-		levar_dano(10)
