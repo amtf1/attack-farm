@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cwedtcwqhbcth" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://dk7bc4ud0s18m" path="res://assets/characters/player/idle/player.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://b067yhvg80vmv" path="res://icon.svg" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(103, 26)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tx7wi"]
+radius = 43.416588
 
 [node name="Player" type="CharacterBody2D" unique_id=1791284013]
 script = ExtResource("1_g2els")
@@ -20,3 +24,16 @@ shape = SubResource("RectangleShape2D_g2els")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1030324109]
 position_smoothing_enabled = true
+
+[node name="PivoFacao" type="Node2D" parent="." unique_id=1304811683]
+
+[node name="AreaFacao" type="Area2D" parent="PivoFacao" unique_id=2013548977]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PivoFacao/AreaFacao" unique_id=1126250316]
+position = Vector2(75, 19)
+shape = SubResource("CircleShape2D_tx7wi")
+
+[node name="Golpe" type="Sprite2D" parent="PivoFacao/AreaFacao" unique_id=587357751]
+position = Vector2(73.5, 18)
+scale = Vector2(0.7109375, 0.6875)
+texture = ExtResource("3_qhqgy")
