@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attack Farm — A Última Fazenda</title>
+<meta name="description" content="Jogo 2D top-down de sobrevivência feito em Godot, inspirado em Eu Sou a Lenda. Proteja o celeiro das ondas de lobos infectados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noite: #16131f;
+    --noite-2: #211c2e;
+    --roxo: #6b4a8a;
+    --roxo-claro: #a58bc4;
+    --celeiro: #b3202a;
+    --celeiro-escuro: #7d151c;
+    --grama: #6f9a2e;
+    --grama-escura: #4c6d1c;
+    --papel: #f3ead8;
+    --tinta: #1c1a17;
+    --texto: #e9e3f2;
+    --texto-suave: #b7aec6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: var(--noite);
+    color: var(--texto);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+
+  h1, h2, h3 { font-family: 'Lilita One', 'Nunito', sans-serif; font-weight: 400; letter-spacing: .5px; line-height: 1.1; }
+
+  a { color: inherit; }
+
+  img { max-width: 100%; display: block; }
+
+  .container { width: min(1080px, 92%); margin: 0 auto; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(22, 19, 31, .88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  nav .container { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .logo { font-family: 'Lilita One'; font-size: 22px; text-decoration: none; }
+  nav .logo span { color: var(--celeiro); }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav ul a { text-decoration: none; font-weight: 600; color: var(--texto-suave); font-size: 15px; transition: color .2s; }
+  nav ul a:hover { color: var(--texto); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(165,139,196,.25), transparent 60%),
+      linear-gradient(180deg, #1b1628 0%, #2a2140 55%, #3c2f4f 100%);
+  }
+  .lua {
+    position: absolute; top: 60px; right: 12%;
+    width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffbe8, #e8dfbf 60%, #c9bf9c);
+    box-shadow: 0 0 60px 20px rgba(255, 248, 220, .18);
+  }
+  .estrelas { position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, #fff8, transparent),
+      radial-gradient(1px 1px at 25% 45%, #fff6, transparent),
+      radial-gradient(1.5px 1.5px at 40% 12%, #fff9, transparent),
+      radial-gradient(1px 1px at 55% 35%, #fff5, transparent),
+      radial-gradient(1.5px 1.5px at 70% 18%, #fff7, transparent),
+      radial-gradient(1px 1px at 85% 40%, #fff6, transparent),
+      radial-gradient(1px 1px at 92% 10%, #fff8, transparent),
+      radial-gradient(1.5px 1.5px at 5% 50%, #fff5, transparent);
+  }
+  .hero-texto { position: relative; text-align: center; z-index: 2; }
+  .hero h1 { font-size: clamp(48px, 9vw, 104px); color: var(--papel); text-shadow: 4px 4px 0 var(--celeiro-escuro), 8px 8px 0 rgba(0,0,0,.35); }
+  .hero .subtitulo { font-family: 'Lilita One'; font-size: clamp(20px, 3vw, 30px); color: var(--roxo-claro); margin-top: 6px; }
+  .hero .tagline { font-size: 19px; color: var(--texto-suave); margin: 18px auto 0; max-width: 560px; font-style: italic; }
+
+  .botoes { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: 10px; font-weight: 800; text-decoration: none;
+    font-size: 17px; transition: transform .15s, box-shadow .15s;
+    border: 3px solid var(--tinta);
+  }
+  .btn:hover { transform: translate(-2px, -2px); }
+  .btn-principal { background: var(--celeiro); color: var(--papel); box-shadow: 5px 5px 0 var(--tinta); }
+  .btn-principal:hover { box-shadow: 7px 7px 0 var(--tinta); }
+  .btn-secundario { background: var(--papel); color: var(--tinta); box-shadow: 5px 5px 0 var(--tinta); }
+  .btn-secundario:hover { box-shadow: 7px 7px 0 var(--tinta); }
+  .aviso-download { font-size: 13px; color: var(--texto-suave); margin-top: 14px; }
+
+  .cena {
+    position: relative; z-index: 1;
+    display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 4vw, 50px);
+    margin-top: 40px; height: 280px;
+  }
+  .cena img { filter: drop-shadow(0 10px 12px rgba(0,0,0,.45)); }
+  .cena .lobo-esq { height: 150px; transform: scaleX(1); margin-bottom: 18px; }
+  .cena .celeiro { height: 250px; }
+  .cena .fazendeiro { height: 150px; margin-bottom: 18px; }
+  .cena .lobo-dir { height: 150px; transform: scaleX(-1); margin-bottom: 18px; }
+  .chao {
+    position: relative; height: 70px; margin-top: -40px;
+    background: url('img/grama.png') repeat-x; background-size: 70px 70px;
+    border-top: 4px solid var(--grama-escura);
+  }
+
+  /* ---------- SEÇÕES ---------- */
+  section { padding: 90px 0; }
+  .titulo-secao { font-size: clamp(34px, 5vw, 48px); margin-bottom: 10px; }
+  .titulo-secao span { color: var(--celeiro); }
+  .intro-secao { color: var(--texto-suave); max-width: 640px; margin-bottom: 40px; font-size: 18px; }
+
+  /* gameplay */
+  .gameplay { background: var(--noite-2); }
+  .moldura {
+    border: 4px solid var(--tinta); border-radius: 14px; overflow: hidden;
+    box-shadow: 10px 10px 0 rgba(0,0,0,.5), 0 0 0 4px var(--papel);
+    transform: rotate(-.6deg);
+  }
+  .legenda { text-align: center; color: var(--texto-suave); font-size: 14px; margin-top: 22px; }
+
+  /* história */
+  .historia-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center; }
+  .historia-texto p + p { margin-top: 16px; }
+  .citacao {
+    background: var(--papel); color: var(--tinta);
+    padding: 30px; border-radius: 6px; transform: rotate(1.2deg);
+    box-shadow: 8px 8px 0 rgba(0,0,0,.45);
+    font-size: 18px; position: relative;
+  }
+  .citacao::before { content: '“'; font-family: 'Lilita One'; font-size: 90px; color: var(--celeiro); position: absolute; top: -30px; left: 14px; line-height: 1; }
+  .citacao strong { display: block; margin-top: 14px; font-size: 14px; color: #6b6458; font-weight: 600; }
+
+  /* como jogar */
+  .como-jogar { background: var(--noite-2); }
+  .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+  .controle {
+    background: var(--noite); border: 2px solid rgba(255,255,255,.08); border-radius: 14px;
+    padding: 24px 18px; text-align: center;
+  }
+  .teclas { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  kbd {
+    font-family: 'Lilita One'; font-size: 20px; min-width: 44px; height: 44px; padding: 0 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--papel); color: var(--tinta); border-radius: 8px;
+    border: 2px solid var(--tinta); box-shadow: 0 4px 0 var(--tinta);
+  }
+  .controle p { font-weight: 700; }
+
+  .regras { margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .regra { display: flex; gap: 14px; align-items: flex-start; }
+  .regra .icone { font-size: 28px; line-height: 1; }
+  .regra h3 { font-size: 20px; margin-bottom: 4px; }
+  .regra p { color: var(--texto-suave); font-size: 16px; }
+
+  /* personagens */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--noite-2); border-radius: 16px; overflow: hidden;
+    border: 2px solid rgba(255,255,255,.06);
+  }
+  .card .imagem {
+    height: 220px; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: linear-gradient(180deg, #2a2140, #3c2f4f);
+  }
+  .card .imagem img { max-height: 180px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
+  .card .corpo { padding: 22px; }
+  .card h3 { font-size: 24px; margin-bottom: 6px; }
+  .card p { color: var(--texto-suave); font-size: 16px; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .stat { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.07); }
+  .stat.vermelho { background: rgba(179,32,42,.25); color: #ff9aa0; }
+  .stat.verde { background: rgba(111,154,46,.25); color: #c4e58e; }
+  .stat.roxo { background: rgba(165,139,196,.22); color: #d9c8f0; }
+
+  /* armas */
+  .armas { background: var(--noite-2); }
+  .tabela { width: 100%; border-collapse: collapse; background: var(--noite); border-radius: 14px; overflow: hidden; }
+  .tabela th, .tabela td { padding: 16px 20px; text-align: left; }
+  .tabela th { background: var(--celeiro-escuro); color: var(--papel); font-family: 'Lilita One'; font-weight: 400; font-size: 18px; letter-spacing: .5px; }
+  .tabela tr + tr td { border-top: 1px solid rgba(255,255,255,.06); }
+  .tabela td:first-child { font-weight: 800; }
+  .tabela-wrap { overflow-x: auto; }
+
+  /* sobre */
+  .tech { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .tech ul { list-style: none; }
+  .tech li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px dashed rgba(255,255,255,.08); }
+  .tech li::before { content: '✔'; position: absolute; left: 0; color: var(--grama); font-weight: 800; }
+  pre {
+    background: #0f0d16; border: 2px solid rgba(255,255,255,.06); border-radius: 12px;
+    padding: 22px; font-size: 14px; line-height: 1.7; overflow-x: auto; color: #d8d0e6;
+  }
+  pre .c { color: #8f84a3; }
+  pre .n { color: #f2c46d; }
+  .nota-arq { color: var(--texto-suave); font-size: 15px; margin-top: 16px; }
+
+  /* créditos */
+  .creditos { background: var(--noite-2); text-align: center; }
+  .creditos .container { max-width: 720px; }
+  .creditos p { color: var(--texto-suave); }
+  .creditos p + p { margin-top: 14px; }
+  .creditos .nome { font-family: 'Lilita One'; font-size: 30px; color: var(--papel); margin: 10px 0 4px; }
+
+  footer { padding: 30px 0; text-align: center; color: var(--texto-suave); font-size: 14px; border-top: 1px solid rgba(255,255,255,.06); }
+
+  /* responsivo */
+  @media (max-width: 800px) {
+    nav ul { display: none; }
+    .historia-grid, .tech { grid-template-columns: 1fr; }
+    .cena { height: 190px; }
+    .cena .celeiro { height: 170px; }
+    .cena .lobo-esq, .cena .lobo-dir, .cena .fazendeiro { height: 90px; }
+    .lua { width: 70px; height: 70px; top: 30px; right: 8%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#" class="logo">Attack <span>Farm</span></a>
+    <ul>
+      <li><a href="#gameplay">Gameplay</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#como-jogar">Como jogar</a></li>
+      <li><a href="#personagens">Personagens</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="estrelas"></div>
+  <div class="lua"></div>
+  <div class="container hero-texto">
+    <h1>ATTACK FARM</h1>
+    <p class="subtitulo">A Última Fazenda</p>
+    <p class="tagline">Sobreviva à noite. Proteja o que ainda resta.</p>
+    <div class="botoes">
+      <a class="btn btn-principal" href="https://github.com/amtf1/attack-farm/releases/latest">⬇ Baixar para Windows</a>
+      <a class="btn btn-secundario" href="https://github.com/amtf1/attack-farm">Ver no GitHub</a>
+    </div>
+    <p class="aviso-download">Extraia o .zip e abra o AttackFarm.exe. Se o Windows avisar “aplicativo não reconhecido”, clique em <em>Mais informações → Executar assim mesmo</em>.</p>
+  </div>
+  <div class="cena">
+    <img class="lobo-esq" src="img/lobo.png" alt="Lobo infectado">
+    <img class="celeiro" src="img/celeiro.png" alt="O celeiro">
+    <img class="fazendeiro" src="img/player.png" alt="O fazendeiro">
+    <img class="lobo-dir" src="img/lobo.png" alt="Lobo infectado">
+  </div>
+  <div class="chao"></div>
+</header>
+
+<section id="gameplay" class="gameplay">
+  <div class="container">
+    <h2 class="titulo-secao">Eles estão <span>cercando</span> o celeiro</h2>
+    <p class="intro-secao">Um jogo 2D top-down de sobrevivência em que cada onda é maior que a anterior. Até onde você aguenta?</p>
+    <div class="moldura">
+      <img src="img/gameplay.png" alt="Captura de tela: três lobos infectados atacam o celeiro enquanto o fazendeiro defende">
+    </div>
+    <p class="legenda">Lobos infectados avançando sobre o celeiro.</p>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="container historia-grid">
+    <div class="historia-texto">
+      <h2 class="titulo-secao">A <span>história</span></h2>
+      <p>Uma epidemia devastou a região. Os animais da floresta foram infectados e se tornaram criaturas agressivas, que atacam tudo o que ainda está vivo.</p>
+      <p>Um fazendeiro isolado transformou sua propriedade no último refúgio dos animais sadios. Sem ajuda e sem para onde fugir, ele defende o celeiro com o que tem: um facão e uma pistola com poucas balas.</p>
+      <p>Inspirado em <strong>Eu Sou a Lenda</strong>, de Richard Matheson, o jogo explora o isolamento, a preparação para o ataque e a pergunta que move o livro: quando o mundo inteiro mudou, quem é o verdadeiro monstro?</p>
+    </div>
+    <div class="citacao">
+      Ele está sozinho, cercado, e só precisa resistir mais uma onda. E depois mais outra.
+      <strong>— A premissa de Attack Farm</strong>
+    </div>
+  </div>
+</section>
+
+<section id="como-jogar" class="como-jogar">
+  <div class="container">
+    <h2 class="titulo-secao">Como <span>jogar</span></h2>
+    <p class="intro-secao">Controles simples, decisões rápidas: lutar de perto ou gastar munição?</p>
+
+    <div class="controles">
+      <div class="controle">
+        <div class="teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+        <p>Mover</p>
+      </div>
+      <div class="controle">
+        <div class="teclas"><kbd>🖱</kbd></div>
+        <p>Mirar com o mouse</p>
+      </div>
+      <div class="controle">
+        <div class="teclas"><kbd>Clique</kbd></div>
+        <p>Atacar</p>
+      </div>
+      <div class="controle">
+        <div class="teclas"><kbd>1</kbd><kbd>2</kbd></div>
+        <p>Facão / Pistola</p>
+      </div>
+    </div>
+
+    <div class="regras">
+      <div class="regra">
+        <div class="icone">🐺</div>
+        <div><h3>Ondas crescentes</h3><p>Os lobos surgem pelos quatro lados da fazenda, e cada onda traz mais inimigos.</p></div>
+      </div>
+      <div class="regra">
+        <div class="icone">🏚️</div>
+        <div><h3>Defenda o celeiro</h3><p>Ele é o alvo principal. Se for destruído, o jogo acaba.</p></div>
+      </div>
+      <div class="regra">
+        <div class="icone">🎯</div>
+        <div><h3>Chame a atenção</h3><p>Chegue perto e os lobos largam o celeiro para vir atrás de você.</p></div>
+      </div>
+      <div class="regra">
+        <div class="icone">💀</div>
+        <div><h3>Fim de jogo</h3><p>Se o fazendeiro cair ou o celeiro for destruído. O objetivo é chegar à maior onda possível.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="personagens">
+  <div class="container">
+    <h2 class="titulo-secao">Personagens</h2>
+    <p class="intro-secao">Todos desenhados à mão pelo autor.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="imagem"><img src="img/player.png" alt="O fazendeiro"></div>
+        <div class="corpo">
+          <h3>O Fazendeiro</h3>
+          <p>O último homem da região. Teimoso, bigodudo e decidido a não abandonar a fazenda.</p>
+          <div class="stats"><span class="stat verde">100 de vida</span><span class="stat">Facão + pistola</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="imagem"><img src="img/lobo.png" alt="Lobo infectado"></div>
+        <div class="corpo">
+          <h3>Lobo Infectado</h3>
+          <p>Lento, mas não desiste. Vai direto para o celeiro e ataca qualquer um que chegue perto.</p>
+          <div class="stats"><span class="stat roxo">50 de vida</span><span class="stat vermelho">10 por mordida</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="imagem"><img src="img/celeiro.png" alt="O celeiro"></div>
+        <div class="corpo">
+          <h3>O Celeiro</h3>
+          <p>O último refúgio dos animais sadios. É o que os lobos querem e o que você precisa proteger.</p>
+          <div class="stats"><span class="stat verde">100 de resistência</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="armas" class="armas">
+  <div class="container">
+    <h2 class="titulo-secao">Arsenal</h2>
+    <p class="intro-secao">Duas armas, dois estilos de jogo.</p>
+    <div class="tabela-wrap">
+      <table class="tabela">
+        <tr><th>Arma</th><th>Dano</th><th>Intervalo</th><th>Característica</th></tr>
+        <tr><td>🔪 Facão</td><td>25</td><td>0,6 s</td><td>Ilimitado, mas exige chegar perto</td></tr>
+        <tr><td>🔫 Pistola</td><td>20</td><td>0,4 s</td><td>Acerta de longe; 24 balas iniciais</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="container">
+    <h2 class="titulo-secao">Sobre o <span>projeto</span></h2>
+    <p class="intro-secao">Desenvolvido em <strong>Godot 4</strong> com GDScript, como trabalho acadêmico de Sistemas de Informação.</p>
+    <div class="tech">
+      <div>
+        <h3 style="font-size:24px;margin-bottom:12px">Sistemas implementados</h3>
+        <ul>
+          <li>Movimentação top-down com câmera suave e colisão</li>
+          <li>Ordenação de profundidade (Y-Sort)</li>
+          <li>Vida do jogador e do celeiro comunicada por sinais</li>
+          <li>Inimigos que escolhem o alvo e atacam</li>
+          <li>Combate corpo a corpo e à distância, com troca de armas</li>
+          <li>Ondas crescentes saindo de quatro pontos de surgimento</li>
+          <li>Tela de fim de jogo com reinício</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:12px">Arquitetura</h3>
+<pre><span class="n">World</span> <span class="c">(Y-Sort)</span>
+├── Ground        <span class="c"># chão em tiles</span>
+├── <span class="n">celeiro</span>       <span class="c"># vida + sinal celeiro_derrubado</span>
+├── SpawnPoints   <span class="c"># 4 pontos de surgimento</span>
+├── <span class="n">Player</span>        <span class="c"># movimento, vida, armas</span>
+├── <span class="n">WaveManager</span>   <span class="c"># cria as ondas</span>
+└── <span class="n">GameOver</span>      <span class="c"># escuta os sinais</span></pre>
+        <p class="nota-arq">O jogador e o celeiro apenas <em>avisam</em> quando caem, por meio de sinais. Quem decide encerrar a partida é a cena GameOver. Jogador, celeiro e inimigos compartilham a mesma função <code>levar_dano()</code>, então qualquer ataque funciona em qualquer alvo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="creditos">
+  <div class="container">
+    <h2 class="titulo-secao">Créditos</h2>
+    <p class="nome">Anthony Figarella</p>
+    <p>Desenvolvimento, game design e arte. Todos os sprites foram desenhados à mão no Photoshop.</p>
+    <p>Feito com <a href="https://godotengine.org">Godot Engine 4</a>. Ferramentas de IA (Claude) foram usadas como apoio no aprendizado da engine e na escrita de parte dos scripts, com autorização do professor.</p>
+    <div class="botoes">
+      <a class="btn btn-principal" href="https://github.com/amtf1/attack-farm/releases/latest">⬇ Baixar o jogo</a>
+      <a class="btn btn-secundario" href="https://github.com/amtf1/attack-farm">Código-fonte</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Trabalho acadêmico · Sistemas de Informação · Universidade do Estado do Amazonas (UEA) · 2026
+</footer>
+
+</body>
+</html>
