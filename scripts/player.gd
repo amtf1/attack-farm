@@ -5,40 +5,60 @@ signal jogador_morreu
 
 @export var speed: float = 200.0
 @export var vida_maxima: int = 100
-@export var tempo_invencivel: float = 0.5  # segundos sem tomar dano depois de um golpe
+@export var tempo_invencivel: float = 0.5
+
+@export_group("Facão")
+@export var dano_facao: int = 25
+@export var tempo_entre_golpes: float = 0.6
 
 var vida_atual: int
 var invencivel: bool = false
 var morto: bool = false
+var tempo_golpe: float = 0.0
 
-# A barra é opcional: se não existir um nó "HealthBar" no player, o script funciona igual.
 @onready var indicador = get_node_or_null("HealthBar")
 @onready var sprite = $Sprite2D
+@onready var pivo_facao: Node2D = $PivoFacao
+@onready var area_facao: Area2D = $PivoFacao/AreaFacao
+@onready var visual_golpe = get_node_or_null("PivoFacao/AreaFacao/Golpe")
 
 
 func _ready():
 	vida_atual = vida_maxima
-	add_to_group("jogador")  # os inimigos vão achar o jogador por este grupo
+	add_to_group("jogador")
 	if indicador:
 		indicador.max_value = vida_maxima
 		indicador.value = vida_atual
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if morto:
 		return
 
-	var direction = Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_up",
-		"move_down"
-	)
+	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	move_and_slide()
 
+	tempo_golpe -= delta
+	pivo_facao.look_at(get_global_mouse_position())
 
-# Mesmo nome da função do celeiro: o inimigo chama alvo.levar_dano(x) nos dois.
+	if Input.is_action_just_pressed("attack") and tempo_golpe <= 0:
+		golpear()
+
+
+func golpear():
+	tempo_golpe = tempo_entre_golpes
+
+	for corpo in area_facao.get_overlapping_bodies():
+		if corpo.is_in_group("inimigos"):
+			corpo.levar_dano(dano_facao)
+
+	if visual_golpe:
+		visual_golpe.visible = true
+		await get_tree().create_timer(0.1).timeout
+		visual_golpe.visible = false
+
+
 func levar_dano(quantidade: int):
 	if morto or invencivel:
 		return
@@ -56,7 +76,6 @@ func levar_dano(quantidade: int):
 
 
 func piscar():
-	# fica vermelho e invencível por um instante, pra não morrer instantâneo
 	invencivel = true
 	sprite.modulate = Color(1, 0.4, 0.4)
 	await get_tree().create_timer(tempo_invencivel).timeout
@@ -68,12 +87,6 @@ func piscar():
 func morrer():
 	morto = true
 	velocity = Vector2.ZERO
-	sprite.modulate = Color(0.4, 0.4, 0.4)  # fica cinza
+	sprite.modulate = Color(0.4, 0.4, 0.4)
 	jogador_morreu.emit()
 	print("Jogador morreu!")
-
-
-# --- TESTE: apague quando o inimigo estiver pronto ---
-func _process(_delta):
-	if InputMap.has_action("dano_jogador") and Input.is_action_just_pressed("dano_jogador"):
-		levar_dano(15)
