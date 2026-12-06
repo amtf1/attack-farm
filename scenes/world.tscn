@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dorekvaacejpk" path="res://assets/environment/grama.png" id="1_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://u65iw3u3wo0n" path="res://scenes/player.tscn" id="2_4wyf3"]
 [ext_resource type="PackedScene" uid="uid://cuq5ln28jwrgw" path="res://scenes/celeiro.tscn" id="2_rwgxs"]
+[ext_resource type="Script" uid="uid://dsi082d8xwds4" path="res://scenes/wave_manager.gd" id="4_71j4m"]
 [ext_resource type="PackedScene" uid="uid://baykkg0nilrit" path="res://scenes/enemies.tscn" id="4_k0juu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
@@ -36,25 +37,21 @@ position = Vector2(1010.74243, 576.27704)
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=941085668]
 
 [node name="SpawnUp" type="Marker2D" parent="SpawnPoints" unique_id=1810637959]
-position = Vector2(749.86646, 0)
+position = Vector2(1023.8026, -507.17023)
 
 [node name="SpawnDown" type="Marker2D" parent="SpawnPoints" unique_id=1825893020]
-position = Vector2(742.0716, 748.3075)
+position = Vector2(1023.8026, 1756.8585)
 
 [node name="SpawnLeft" type="Marker2D" parent="SpawnPoints" unique_id=450838364]
-position = Vector2(0, 394.42044)
+position = Vector2(-497.1272, 707.0478)
 
 [node name="SpawnRight" type="Marker2D" parent="SpawnPoints" unique_id=2001845422]
-position = Vector2(1502.8508, 380.38965)
+position = Vector2(2496.0693, 707.0478)
 
 [node name="Player" parent="." unique_id=1791284013 instance=ExtResource("2_4wyf3")]
 position = Vector2(1021.3026, 964.08875)
 
-[node name="CharacterBody2D" parent="." unique_id=234708017 instance=ExtResource("4_k0juu")]
-position = Vector2(-74.56909, 861.6872)
-
-[node name="CharacterBody2D2" parent="." unique_id=1737380881 instance=ExtResource("4_k0juu")]
-position = Vector2(2272.9763, 820.25995)
-
-[node name="CharacterBody2D3" parent="." unique_id=931659415 instance=ExtResource("4_k0juu")]
-position = Vector2(897.5907, 1820.038)
+[node name="WaveManager" type="Node2D" parent="." unique_id=440778728 node_paths=PackedStringArray("pontos_de_spawn")]
+script = ExtResource("4_71j4m")
+cena_inimigo = ExtResource("4_k0juu")
+pontos_de_spawn = NodePath("../SpawnPoints")
