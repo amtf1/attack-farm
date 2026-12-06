@@ -111,8 +111,6 @@ scripts/          scripts em GDScript
 - **Desenvolvimento, game design e arte:** Anthony Figarella
   Todos os sprites (fazendeiro, lobo, celeiro e grama) foram desenhados à mão pelo autor no Photoshop.
 - **Engine:** [Godot Engine 4](https://godotengine.org)
-- **Uso de IA:** ferramentas de IA (Claude) foram usadas como apoio no aprendizado da Godot e na escrita de parte dos scripts, com autorização do professor.
-
 ---
 
 Trabalho acadêmico · Sistemas de Informação · Universidade do Estado do Amazonas (UEA) · 2026
