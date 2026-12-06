@@ -13,7 +13,7 @@ func _ready():
 	indicador.max_value = vida_maxima
 	indicador.value = vida_atual
 
-func tomando(quant : int):
+func levar_dano(quant : int):
 	if vida_atual <= 0:
 		return
 		
@@ -27,4 +27,4 @@ func tomando(quant : int):
 		print("Celeiro derrubado!")
 func _process(_delta):
 	if Input.is_action_just_pressed("levar_dano"):
-		tomando(10)
+		levar_dano(10)
