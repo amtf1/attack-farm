@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://tr760mbicesd"]
+
+[ext_resource type="Script" uid="uid://dypey1c0xrxlu" path="res://scripts/gameover.gd" id="1_ncp31"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1551288344]
+script = ExtResource("1_ncp31")
+
+[node name="Painel" type="ColorRect" parent="." unique_id=42272560]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Painel" unique_id=174372758]
+layout_mode = 0
+offset_left = 534.68787
+offset_top = 334.17993
+offset_right = 1145.3121
+offset_bottom = 715.82007
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Painel/VBoxContainer" unique_id=1865152804]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Motivo" type="Label" parent="Painel/VBoxContainer" unique_id=968449610]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Mordida"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotaoReiniciar" type="Button" parent="Painel/VBoxContainer" unique_id=1398805936]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Reiniciar"

@@ -4,17 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://dk7bc4ud0s18m" path="res://assets/characters/player/idle/player.png" id="2_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(135, 42)
+size = Vector2(103, 26)
 
 [node name="Player" type="CharacterBody2D" unique_id=1791284013]
 script = ExtResource("1_g2els")
-speed = 450.0
+speed = 350.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=785683946]
+scale = Vector2(0.61202186, 0.6120218)
 texture = ExtResource("2_qhqgy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1701571676]
-position = Vector2(2.5, 98)
+position = Vector2(2.5, 80)
 shape = SubResource("RectangleShape2D_g2els")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1030324109]
