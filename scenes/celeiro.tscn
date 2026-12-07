@@ -8,7 +8,7 @@
 size = Vector2(448.8, 204.14227)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6bl4t"]
-radius = 228.32553
+radius = 152.19398
 
 [node name="celeiro" type="StaticBody2D" unique_id=2136815250 groups=["celeiro"]]
 script = ExtResource("1_f5885")
@@ -32,6 +32,9 @@ offset_bottom = -267.48047
 
 [node name="AreaResgate" type="Area2D" parent="." unique_id=1970071830]
 position = Vector2(0, 236.19208)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaResgate" unique_id=1764361375]
+position = Vector2(-1.1712646, 58.564026)
 shape = SubResource("CircleShape2D_6bl4t")

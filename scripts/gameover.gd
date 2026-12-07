@@ -19,6 +19,7 @@ func _ready():
 	# escuta os sinais que você criou no jogador e no celeiro
 	jogador.jogador_morreu.connect(fim_de_jogo.bind("O fazendeiro caiu."))
 	celeiro.celeiro_derrubado.connect(fim_de_jogo.bind("O celeiro foi destruído."))
+	$Painel/VBoxContainer/BotaoMenu.pressed.connect(ir_para_menu)
 	botao.pressed.connect(reiniciar)
 
 
@@ -36,7 +37,10 @@ func fim_de_jogo(texto: String):
 	motivo.text = "%s\nVocê chegou à noite %d.\nOvelhas salvas: %d" % [texto, onda, ovelhas]
 	painel.visible = true
 	get_tree().paused = true  # congela lobos, jogador, tudo
-
+	
+func ir_para_menu():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 func reiniciar():
 	get_tree().paused = false
