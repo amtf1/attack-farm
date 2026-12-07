@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://7l5nr1ui7olg" path="res://scenes/bala.tscn" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dk7bc4ud0s18m" path="res://assets/characters/player/idle/player.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://b067yhvg80vmv" path="res://icon.svg" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://c8078ahmpqp77" path="res://scenes/balanco.tscn" id="5_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(103, 26)
@@ -49,3 +50,5 @@ shape = SubResource("CircleShape2D_tx7wi")
 position = Vector2(-0.50000024, -1)
 scale = Vector2(0.7109375, 0.6875)
 texture = ExtResource("3_qhqgy")
+
+[node name="Balanco" parent="." unique_id=1582637839 instance=ExtResource("5_qlg0r")]

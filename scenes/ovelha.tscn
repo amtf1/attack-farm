@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpqroodtt6ast" path="res://scripts/ovelha.gd" id="1_k2x5w"]
 [ext_resource type="Texture2D" uid="uid://3u6sg6ve5ee0" path="res://assets/animals/ovelhanegra.png" id="2_7js83"]
+[ext_resource type="PackedScene" uid="uid://c8078ahmpqp77" path="res://scenes/balanco.tscn" id="3_7js83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
 size = Vector2(170, 61)
@@ -21,3 +22,5 @@ offset = Vector2(0, -104.655)
 visibility_layer = 2
 position = Vector2(3.5, -29.845001)
 shape = SubResource("RectangleShape2D_6bl4t")
+
+[node name="Balanco" parent="." unique_id=1582637839 instance=ExtResource("3_7js83")]

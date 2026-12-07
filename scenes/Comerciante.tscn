@@ -1,26 +1,42 @@
 [gd_scene format=3 uid="uid://bmljroq8rg5f0"]
 
 [ext_resource type="Script" uid="uid://lyqyr6qcurgy" path="res://scripts/comerciante.gd" id="1_c4dgv"]
-[ext_resource type="Texture2D" uid="uid://4311eeega4fp" path="res://assets/characters/comerciante/pngtree-side-view-of-a-white-commercial-cargo-van-with-black-accents-png-image_21056802.png" id="2_5i11d"]
+[ext_resource type="Texture2D" uid="uid://2f0op1ixo28o" path="res://assets/characters/comerciante/carro.png" id="2_5i11d"]
+[ext_resource type="Texture2D" uid="uid://dqhpdbcnbdtio" path="res://assets/characters/comerciante/comerciante.png" id="3_3nv82"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
-size = Vector2(278, 20)
+size = Vector2(539, 201.99998)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tx7wi"]
+size = Vector2(427, 105)
 
 [node name="Comerciante" type="Area2D" unique_id=1575170397]
 script = ExtResource("1_c4dgv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=628347104]
-position = Vector2(0, -1)
-scale = Vector2(0.1488, 0.14879999)
+position = Vector2(0, -7.9999995)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("2_5i11d")
-offset = Vector2(0, -401.085)
+offset = Vector2(0, -133.955)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243361707]
-position = Vector2(6, -10.000015)
+position = Vector2(0.5, -52.000008)
 shape = SubResource("RectangleShape2D_6bl4t")
 
 [node name="Aviso" type="Label" parent="." unique_id=691743579]
 offset_left = -20.0
-offset_top = -158.0
+offset_top = -292.0
 offset_right = 20.0
-offset_bottom = -135.0
+offset_bottom = -269.0
+theme_override_font_sizes/font_size = 24
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1785503513]
+position = Vector2(248.99998, -132.00002)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_3nv82")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=184982834]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=884168330]
+position = Vector2(1.5, -52.5)
+shape = SubResource("RectangleShape2D_tx7wi")

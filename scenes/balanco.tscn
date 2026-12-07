@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c8078ahmpqp77"]
+
+[ext_resource type="Script" uid="uid://bstgckt86iamf" path="res://scripts/balanco.gd" id="1_ce6q2"]
+
+[node name="Balanco" type="Node" unique_id=1582637839]
+script = ExtResource("1_ce6q2")

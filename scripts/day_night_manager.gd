@@ -12,7 +12,7 @@ signal anoiteceu(noite)
 @export_group("Comerciante")
 @export var cena_comerciante: PackedScene
 @export var ponto_comerciante: Marker2D       # onde ele aparece
-@export var intervalo_comerciante: int = 2    # a cada quantas ondas
+@export var intervalo_comerciante: int = 1    # a cada quantas ondas
 
 var dia_atual: int = 0
 var e_noite: bool = false
