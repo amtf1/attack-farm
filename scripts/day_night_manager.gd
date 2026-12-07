@@ -39,6 +39,9 @@ func comecar_dia():
 	dia_atual += 1
 	tempo_restante = duracao_dia
 	mudar_cor(cor_dia)
+	var celeiro = get_tree().get_first_node_in_group("celeiro")
+	if celeiro and celeiro.has_method("abrir"):
+		celeiro.abrir()
 	amanheceu.emit(dia_atual)
 	print("☀ Dia %d" % dia_atual)
 
@@ -53,6 +56,9 @@ func comecar_dia():
 func comecar_noite():
 	e_noite = true
 	mudar_cor(cor_noite)
+	var celeiro = get_tree().get_first_node_in_group("celeiro")
+	if celeiro and celeiro.has_method("fechar"):
+		celeiro.fechar()
 	anoiteceu.emit(dia_atual)
 	print("🌙 Noite %d" % dia_atual)
 

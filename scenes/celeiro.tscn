@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dy4n0pv0nl1ps" path="res://scripts/celeiro.gd" id="1_f5885"]
 [ext_resource type="Texture2D" uid="uid://dko1qx5hcd1w0" path="res://assets/environment/celeiro.png" id="2_f5885"]
+[ext_resource type="Texture2D" uid="uid://b0yf54fnxed26" path="res://assets/environment/celeiro_aberto.png" id="2_wvmnl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
 size = Vector2(448.8, 204.14227)
@@ -11,6 +12,8 @@ radius = 228.32553
 
 [node name="celeiro" type="StaticBody2D" unique_id=2136815250 groups=["celeiro"]]
 script = ExtResource("1_f5885")
+textura_aberto = ExtResource("2_wvmnl")
+textura_fechado = ExtResource("2_f5885")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1316081681]
 y_sort_enabled = true
