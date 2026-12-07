@@ -15,9 +15,13 @@ signal la_mudou(la)
 @export var tempo_entre_golpes: float = 0.6
 
 @export_group("Pistola")
-@export var cena_bala: PackedScene          # arraste o bala.tscn aqui
+@export var cena_bala: PackedScene
 @export var municao_inicial: int = 24
 @export var tempo_entre_tiros: float = 0.4
+
+@export_group("Visual")
+@export var textura_frente: Texture2D
+@export var textura_costas: Texture2D
 
 var vida_atual: int
 var invencivel: bool = false
@@ -25,15 +29,17 @@ var morto: bool = false
 var tempo_golpe: float = 0.0
 var tempo_tiro: float = 0.0
 var municao: int
-var arma_atual: String = "facao"
 var la: int = 0
+var arma_atual: String = "facao"
+var rotacao_base_arma: float = 0.0
+var posicao_base_arma: Vector2
 
 @onready var indicador = get_node_or_null("HealthBar")
 @onready var sprite = $Sprite2D
 @onready var pivo_facao: Node2D = $PivoFacao
 @onready var area_facao: Area2D = $PivoFacao/AreaFacao
-@onready var visual_golpe = get_node_or_null("PivoFacao/AreaFacao/Golpe")
 @onready var ponta_arma = get_node_or_null("PivoFacao/PontaArma")
+@onready var arma_visual = get_node_or_null("PivoFacao/Golpe")  # AnimatedSprite2D
 
 
 func _ready():
@@ -43,6 +49,11 @@ func _ready():
 	if indicador:
 		indicador.max_value = vida_maxima
 		indicador.value = vida_atual
+	if arma_visual:
+		rotacao_base_arma = arma_visual.rotation
+		posicao_base_arma = arma_visual.position
+		arma_visual.animation_finished.connect(_ao_terminar_animacao_arma)
+	atualizar_arma_visual()
 
 
 func _physics_process(delta: float) -> void:
@@ -53,11 +64,15 @@ func _physics_process(delta: float) -> void:
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	move_and_slide()
+	atualizar_visual(direction)
 
-	# --- mira ---
+	# --- mira: o pivô aponta pro mouse ---
 	tempo_golpe -= delta
 	tempo_tiro -= delta
-	pivo_facao.look_at(get_global_mouse_position())
+	var mira = get_global_mouse_position() - pivo_facao.global_position
+	pivo_facao.rotation = mira.angle()
+	# espelha quando mira pra esquerda, pra arma não ficar de cabeça pra baixo
+	pivo_facao.scale.y = -1.0 if mira.x < 0 else 1.0
 
 	# --- troca de arma ---
 	if InputMap.has_action("weapon_1") and Input.is_action_just_pressed("weapon_1"):
@@ -65,7 +80,7 @@ func _physics_process(delta: float) -> void:
 	if InputMap.has_action("weapon_2") and Input.is_action_just_pressed("weapon_2"):
 		trocar_arma("pistola")
 
-	# --- ataque com a arma escolhida ---
+	# --- ataque ---
 	if Input.is_action_just_pressed("attack"):
 		if arma_atual == "facao" and tempo_golpe <= 0:
 			golpear()
@@ -73,12 +88,40 @@ func _physics_process(delta: float) -> void:
 			atirar()
 
 
+# frente/costas pelo movimento vertical, esquerda/direita pelo horizontal
+func atualizar_visual(direction: Vector2):
+	if direction.y < -0.1 and textura_costas:
+		sprite.texture = textura_costas
+	elif direction.y > 0.1 and textura_frente:
+		sprite.texture = textura_frente
+	if direction.x != 0:
+		sprite.flip_h = direction.x < 0
+
+
 func trocar_arma(nova_arma: String):
 	if arma_atual == nova_arma:
 		return
 	arma_atual = nova_arma
+	atualizar_arma_visual()
 	arma_mudou.emit(arma_atual)
-	print("Arma: ", arma_atual)
+
+
+# mostra o facão parado ou a pistola, na posição de descanso
+func atualizar_arma_visual():
+	if arma_visual == null:
+		return
+	arma_visual.rotation = rotacao_base_arma
+	arma_visual.position = posicao_base_arma
+	if arma_atual == "facao":
+		arma_visual.play("idle")
+	else:
+		arma_visual.play("pistola")
+
+
+# quando a animação do golpe termina, volta pro facão parado
+func _ao_terminar_animacao_arma():
+	if arma_visual.animation == "golpe":
+		atualizar_arma_visual()
 
 
 func golpear():
@@ -88,10 +131,8 @@ func golpear():
 		if corpo.is_in_group("inimigos"):
 			corpo.levar_dano(dano_facao)
 
-	if visual_golpe:
-		visual_golpe.visible = true
-		await get_tree().create_timer(0.1).timeout
-		visual_golpe.visible = false
+	if arma_visual:
+		arma_visual.play("golpe")
 
 
 func atirar():
@@ -113,17 +154,22 @@ func atirar():
 	bala.direcao = origem.direction_to(get_global_mouse_position())
 	bala.rotation = bala.direcao.angle()
 
+	# coice da pistola: recua e volta
+	if arma_visual:
+		var tween = create_tween()
+		arma_visual.position = posicao_base_arma + Vector2(-10, 0)
+		tween.tween_property(arma_visual, "position", posicao_base_arma, 0.1)
 
-# o WaveManager chama isso pra dar munição a cada onda nova
+
 func ganhar_municao(quantidade: int):
 	municao += quantidade
 	municao_mudou.emit(municao)
-	print("Munição: ", municao)
+
 
 func ganhar_la(quantidade: int):
 	la += quantidade
 	la_mudou.emit(la)
-	print("Lã: ", la)
+
 
 func gastar_la(quantidade: int) -> bool:
 	if la < quantidade:
@@ -131,6 +177,7 @@ func gastar_la(quantidade: int) -> bool:
 	la -= quantidade
 	la_mudou.emit(la)
 	return true
+
 
 func levar_dano(quantidade: int):
 	if morto or invencivel:
@@ -161,5 +208,7 @@ func morrer():
 	morto = true
 	velocity = Vector2.ZERO
 	sprite.modulate = Color(0.4, 0.4, 0.4)
+	if arma_visual:
+		arma_visual.visible = false
 	jogador_morreu.emit()
 	print("Jogador morreu!")

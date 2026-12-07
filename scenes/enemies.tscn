@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ek3v0vnqj5so" path="res://scripts/enemies.gd" id="1_q4yn1"]
 [ext_resource type="Texture2D" uid="uid://cfd8tvk3dytt4" path="res://assets/characters/enemie/lobo.png" id="2_ad2ka"]
+[ext_resource type="PackedScene" uid="uid://c8078ahmpqp77" path="res://scenes/balanco.tscn" id="3_ad2ka"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
 size = Vector2(236, 204.5)
@@ -29,3 +30,5 @@ position = Vector2(-36.5, -111.5)
 position = Vector2(176.5, -4.5)
 shape = SubResource("RectangleShape2D_tx7wi")
 debug_color = Color(0.827451, 0, 0, 0.41960785)
+
+[node name="Balanco" parent="." unique_id=1582637839 instance=ExtResource("3_ad2ka")]

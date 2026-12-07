@@ -58,6 +58,11 @@ func _physics_process(delta: float) -> void:
 		velocity = calcular_separacao() * velocidade * 0.5
 		if tempo_ataque <= 0:
 			alvo.levar_dano(dano)
+			# investida rápida na direção da mordida
+			var frente = -1.0 if sprite.flip_h else 1.0
+			var tween = create_tween()
+			tween.tween_property(sprite, "position:x", sprite.position.x + 25 * frente, 0.05)
+			tween.tween_property(sprite, "position:x", sprite.position.x, 0.12)
 			tempo_ataque = tempo_entre_ataques
 	else:
 		var destino = alvo.global_position

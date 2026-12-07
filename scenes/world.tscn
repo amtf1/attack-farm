@@ -74,13 +74,12 @@ wave_manager = NodePath("../WaveManager")
 
 [node name="DayNightManager" type="Node" parent="." unique_id=866987794 node_paths=PackedStringArray("escuridao", "wave_manager", "ponto_comerciante")]
 script = ExtResource("7_7r4gi")
-duracao_dia = 3.0
+duracao_dia = 15.0
 escuridao = NodePath("../Escuridao")
 wave_manager = NodePath("../WaveManager")
 cor_noite = Color(0.50614774, 0.36131042, 0.8088074, 1)
 cena_comerciante = ExtResource("8_q5onr")
 ponto_comerciante = NodePath("../ponto_comerciante")
-intervalo_comerciante = 1
 
 [node name="OvelhaSpawner" type="Node" parent="." unique_id=1271021293 node_paths=PackedStringArray("day_night")]
 script = ExtResource("8_w7kh3")

@@ -10,6 +10,7 @@ extends Node
 
 func _ready():
 	day_night.amanheceu.connect(_ao_amanhecer)
+	day_night.anoiteceu.connect(_ao_anoitecer)
 
 
 func _ao_amanhecer(_dia):
@@ -21,7 +22,11 @@ func _ao_amanhecer(_dia):
 		if texturas.size() > 0:
 			ovelha.get_node("Sprite2D").texture = texturas.pick_random()
 
-
+# as ovelhas que não foram resgatadas fogem pra floresta
+func _ao_anoitecer(_noite):
+	for ovelha in get_tree().get_nodes_in_group("ovelhas"):
+		if ovelha.estado == ovelha.Estado.VAGANDO:
+			ovelha.fugir()
 # sorteia um ponto longe do celeiro, pra dar trabalho de buscar
 func sortear_posicao(celeiro) -> Vector2:
 	for tentativa in 20:

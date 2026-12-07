@@ -82,3 +82,12 @@ func resgatar():
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(queue_free)
+# chamada quando anoitece: a ovelha some aos poucos
+func fugir():
+	if estado == Estado.RESGATADA:
+		return
+	estado = Estado.RESGATADA  # para de andar e de reagir
+	velocity = Vector2.ZERO
+	var tween = create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, 1.0)
+	tween.tween_callback(queue_free)
