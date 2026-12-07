@@ -19,6 +19,10 @@ signal la_mudou(la)
 @export var municao_inicial: int = 24
 @export var tempo_entre_tiros: float = 0.4
 
+@export_group("Visual")
+@export var textura_frente: Texture2D   # o desenho atual
+@export var textura_costas: Texture2D   # o desenho de costas
+
 var vida_atual: int
 var invencivel: bool = false
 var morto: bool = false
@@ -53,6 +57,7 @@ func _physics_process(delta: float) -> void:
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	move_and_slide()
+	atualizar_visual(direction)
 
 	# --- mira ---
 	tempo_golpe -= delta
@@ -124,7 +129,17 @@ func ganhar_la(quantidade: int):
 	la += quantidade
 	la_mudou.emit(la)
 	print("Lã: ", la)
+	
+# frente/costas pelo movimento vertical, esquerda/direita pelo horizontal
+func atualizar_visual(direction: Vector2):
+	if direction.y < -0.1 and textura_costas:
+		sprite.texture = textura_costas
+	elif direction.y > 0.1 and textura_frente:
+		sprite.texture = textura_frente
 
+	if direction.x != 0:
+		sprite.flip_h = direction.x < 0
+		
 func gastar_la(quantidade: int) -> bool:
 	if la < quantidade:
 		return false
