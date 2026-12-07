@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://baykkg0nilrit" path="res://scenes/enemies.tscn" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://tr760mbicesd" path="res://scenes/gameover.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://bela3h6qtmv8q" path="res://scripts/day_night_manager.gd" id="7_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://bmljroq8rg5f0" path="res://scenes/Comerciante.tscn" id="8_q5onr"]
 [ext_resource type="Script" uid="uid://b7l21p0e0s2tg" path="res://scenes/ovelha_spawner.gd" id="8_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://bk2lm74urvul5" path="res://scenes/ovelha.tscn" id="9_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://bu3tbylv6mxnx" path="res://assets/animals/ovelhabranca.png" id="10_e3hyu"]
@@ -69,11 +70,15 @@ wave_manager = NodePath("../WaveManager")
 
 [node name="Escuridao" type="CanvasModulate" parent="." unique_id=830704797]
 
-[node name="DayNightManager" type="Node" parent="." unique_id=866987794 node_paths=PackedStringArray("escuridao", "wave_manager")]
+[node name="DayNightManager" type="Node" parent="." unique_id=866987794 node_paths=PackedStringArray("escuridao", "wave_manager", "ponto_comerciante")]
 script = ExtResource("7_7r4gi")
 duracao_dia = 15.0
 escuridao = NodePath("../Escuridao")
 wave_manager = NodePath("../WaveManager")
+cor_noite = Color(0.50614774, 0.36131042, 0.8088074, 1)
+cena_comerciante = ExtResource("8_q5onr")
+ponto_comerciante = NodePath("../ponto_comerciante")
+intervalo_comerciante = 1
 
 [node name="OvelhaSpawner" type="Node" parent="." unique_id=1271021293 node_paths=PackedStringArray("day_night")]
 script = ExtResource("8_w7kh3")
@@ -81,3 +86,6 @@ cena_ovelha = ExtResource("9_e3hyu")
 texturas = Array[Texture2D]([ExtResource("10_e3hyu"), ExtResource("11_q5onr")])
 day_night = NodePath("../DayNightManager")
 ovelhas_por_dia = 4
+
+[node name="ponto_comerciante" type="Marker2D" parent="." unique_id=831703269]
+position = Vector2(1506.2035, 1252.3191)

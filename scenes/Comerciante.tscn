@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bmljroq8rg5f0"]
+
+[ext_resource type="Script" uid="uid://lyqyr6qcurgy" path="res://scenes/comerciante.gd" id="1_c4dgv"]
+[ext_resource type="Texture2D" uid="uid://4311eeega4fp" path="res://assets/characters/comerciante/pngtree-side-view-of-a-white-commercial-cargo-van-with-black-accents-png-image_21056802.png" id="2_5i11d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
+size = Vector2(278, 20)
+
+[node name="Comerciante" type="Area2D" unique_id=1575170397]
+script = ExtResource("1_c4dgv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=628347104]
+position = Vector2(0, -1)
+scale = Vector2(0.1488, 0.14879999)
+texture = ExtResource("2_5i11d")
+offset = Vector2(0, -401.085)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243361707]
+position = Vector2(6, -10.000015)
+shape = SubResource("RectangleShape2D_6bl4t")
+
+[node name="Aviso" type="Label" parent="." unique_id=691743579]
+offset_left = -20.0
+offset_top = -158.0
+offset_right = 20.0
+offset_bottom = -135.0

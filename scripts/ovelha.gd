@@ -8,6 +8,7 @@ enum Estado { VAGANDO, SEGUINDO, RESGATADA }
 @export var distancia_do_jogador: float = 90.0    # para de andar quando já está colada nele  # perto assim do celeiro, ela entra
 @export var municao_por_ovelha: int = 6
 @export var desenho_olha_para_esquerda: bool = true
+@export var la_por_ovelha: int = 2
 
 var estado: Estado = Estado.VAGANDO
 var direcao_vagando: Vector2 = Vector2.ZERO
@@ -75,8 +76,8 @@ func resgatar():
 	velocity = Vector2.ZERO
 	if celeiro.has_method("guardar_animal"):
 		celeiro.guardar_animal()
-	if jogador.has_method("ganhar_municao"):
-		jogador.ganhar_municao(municao_por_ovelha)
+	if jogador.has_method("ganhar_la"):
+		jogador.ganhar_la(la_por_ovelha)
 	# some aos poucos, como se entrasse no celeiro
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.4)
