@@ -3,15 +3,48 @@
 [ext_resource type="Script" uid="uid://cwedtcwqhbcth" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://7l5nr1ui7olg" path="res://scenes/bala.tscn" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dk7bc4ud0s18m" path="res://assets/characters/player/idle/player.png" id="2_qhqgy"]
-[ext_resource type="Texture2D" uid="uid://b067yhvg80vmv" path="res://icon.svg" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://ubm6uai6j0q4" path="res://assets/characters/player/idle/player_costa.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://c35d5nu5vlmxx" path="res://assets/characters/player/idle/golpe/sprite2.png" id="5_fjrip"]
 [ext_resource type="PackedScene" uid="uid://c8078ahmpqp77" path="res://scenes/balanco.tscn" id="5_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://c1dk4d8m10lrc" path="res://assets/characters/player/idle/golpe/sprite3.png" id="6_smehm"]
+[ext_resource type="Texture2D" uid="uid://37jno7ykuvea" path="res://assets/characters/player/idle/golpe/faca.png" id="7_smehm"]
+[ext_resource type="Texture2D" uid="uid://du0li7k6bhpih" path="res://assets/characters/player/idle/golpe/arma.png" id="8_ur7pv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(103, 26)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_6bl4t"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("5_fjrip")
+}, {
+"duration": 2.0,
+"texture": ExtResource("6_smehm")
+}],
+"loop": 0,
+"name": &"golpe",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_smehm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ur7pv")
+}],
+"loop": 1,
+"name": &"pistola",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_tx7wi"]
-radius = 43.416588
+radius = 93.904205
 
 [node name="Player" type="CharacterBody2D" unique_id=1791284013]
 slide_on_ceiling = false
@@ -38,6 +71,15 @@ position_smoothing_enabled = true
 [node name="PivoFacao" type="Node2D" parent="." unique_id=1304811683]
 position = Vector2(0, -89)
 
+[node name="Golpe" type="AnimatedSprite2D" parent="PivoFacao" unique_id=1691623940]
+position = Vector2(91.00001, 2.861023e-06)
+scale = Vector2(0.97811645, 0.9664284)
+sprite_frames = SubResource("SpriteFrames_6bl4t")
+animation = &"pistola"
+
+[node name="PontaArma" type="Marker2D" parent="PivoFacao" unique_id=986743996]
+position = Vector2(151, -20)
+
 [node name="AreaFacao" type="Area2D" parent="PivoFacao" unique_id=2013548977]
 light_mask = 5
 visibility_layer = 5
@@ -46,12 +88,7 @@ collision_layer = 5
 collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PivoFacao/AreaFacao" unique_id=1126250316]
-position = Vector2(-0.50001526, 0)
+position = Vector2(16, 0)
 shape = SubResource("CircleShape2D_tx7wi")
-
-[node name="Golpe" type="Sprite2D" parent="PivoFacao/AreaFacao" unique_id=587357751]
-position = Vector2(-0.50000024, -1)
-scale = Vector2(0.7109375, 0.6875)
-texture = ExtResource("3_qhqgy")
 
 [node name="Balanco" parent="." unique_id=1582637839 instance=ExtResource("5_qlg0r")]

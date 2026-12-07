@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7l5nr1ui7olg"]
 
 [ext_resource type="Script" uid="uid://c4jgd88wq6ic8" path="res://scripts/bala.gd" id="1_uu6iy"]
-[ext_resource type="Texture2D" uid="uid://b067yhvg80vmv" path="res://icon.svg" id="2_8mjn7"]
+[ext_resource type="Texture2D" uid="uid://d04ynds8r504x" path="res://assets/characters/player/idle/golpe/bala.png" id="2_uu6iy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
 size = Vector2(68, 20)
@@ -14,8 +14,9 @@ collision_mask = 5
 script = ExtResource("1_uu6iy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1619558672]
-scale = Vector2(0.546875, 0.171875)
-texture = ExtResource("2_8mjn7")
+position = Vector2(1.9073486e-06, 4.7683716e-07)
+scale = Vector2(1.0967742, 0.8)
+texture = ExtResource("2_uu6iy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1889438079]
 shape = SubResource("RectangleShape2D_6bl4t")
