@@ -28,7 +28,7 @@ Uma epidemia devastou a região. Um fazendeiro isolado transformou sua proprieda
 
 - ☀️ **Dia:** encontre as ovelhas no campo e leve-as até a porta do celeiro. Cada ovelha salva vale **2 lãs** e produz **+1 lã** a cada manhã.
 - 🌙 **Noite:** o celeiro fecha e os lobos atacam pelos quatro lados. Mate todos para o dia amanhecer. Vida e celeiro se recuperam de manhã.
-- 💰 **Comerciante:** a cada 5 noites, um comerciante misterioso aparece perto do celeiro. Troque **3 lãs por 8 balas**.
+- 💰 **Comerciante:** a cada 2 noites, um comerciante misterioso aparece perto do celeiro. Troque **3 lãs por 8 balas**.
 - 💀 **Fim de jogo:** se o fazendeiro morrer **ou** se o celeiro for destruído.
 - 🏆 **Objetivo:** sobreviver ao maior número de noites possível.
 
@@ -45,7 +45,7 @@ Uma epidemia devastou a região. Um fazendeiro isolado transformou sua proprieda
 |---|---|---|
 | Lobo infectado | 50 | Ataca o celeiro em bando (10 por mordida) e persegue o jogador quando ele se aproxima |
 | Ovelha | — | Vaga pelo campo; segue o jogador quando ele chega perto; foge ao anoitecer |
-| Comerciante | — | Aparece a cada 5 noites e troca lã por munição |
+| Comerciante | — | Aparece a cada 2 noites e troca lã por munição |
 
 ---
 
@@ -55,7 +55,7 @@ Uma epidemia devastou a região. Um fazendeiro isolado transformou sua proprieda
 - Movimentação top-down com câmera suave, colisão nos pés e ordenação de profundidade (**Y-Sort**)
 - Ciclo de **dia e noite** com transição de cor, música própria para cada fase e celeiro que abre e fecha
 - Resgate de ovelhas com máquina de estados (**vagando → seguindo → resgatada**)
-- Economia de **lã** e **comerciante** a cada 5 noites
+- Economia de **lã** e **comerciante** a cada 2 noites
 - Combate **corpo a corpo** (facão animado) e **à distância** (pistola com munição), mirando com o mouse
 - Inimigos que se espalham ao redor do celeiro, escolhem o alvo e atacam
 - Ondas crescentes a partir de quatro pontos de surgimento
