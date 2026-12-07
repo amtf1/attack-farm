@@ -32,7 +32,8 @@ func fim_de_jogo(texto: String):
 		wave_manager.parar()
 		onda = wave_manager.onda_atual
 
-	motivo.text = "%s\nVocê chegou à onda %d." % [texto, onda]
+	var ovelhas = celeiro.animais_guardados if "animais_guardados" in celeiro else 0
+	motivo.text = "%s\nVocê chegou à noite %d.\nOvelhas salvas: %d" % [texto, onda, ovelhas]
 	painel.visible = true
 	get_tree().paused = true  # congela lobos, jogador, tudo
 
