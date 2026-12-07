@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ck1xrycmmymv0"]
+
+[ext_resource type="Script" uid="uid://cvf55djf2177c" path="res://scenes/hud.gd" id="1_qpvh6"]
+
+[node name="Hud" type="CanvasLayer" unique_id=607482902]
+script = ExtResource("1_qpvh6")
+
+[node name="Info" type="VBoxContainer" parent="." unique_id=1844363291]
+offset_left = 19.32611
+offset_top = 21.902939
+offset_right = 307.79312
+offset_bottom = 181.90294
+
+[node name="IndicadorVida" type="TextureRect" parent="Info" unique_id=1592435013]
+layout_mode = 2
+
+[node name="BarraVida" type="ProgressBar" parent="Info" unique_id=553438626]
+layout_mode = 2
+show_percentage = false
+
+[node name="LabelArma" type="Label" parent="Info" unique_id=641541576]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ARMA:PLACEHOLDER[0]"
+
+[node name="LabelMunicao" type="Label" parent="Info" unique_id=382268972]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Munição:0"
+
+[node name="LabelOvelhas" type="Label" parent="Info" unique_id=102999500]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Ovelhas  salvas:0"
+
+[node name="LabelLa" type="Label" parent="Info" unique_id=793138783]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "LÃ:0"
+
+[node name="LabelFase" type="Label" parent="." unique_id=1723559487]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -122.5
+offset_top = 63.450226
+offset_right = 122.5
+offset_bottom = 151.45023
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "NOITE 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mensagem" type="Label" parent="." unique_id=87303329]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -197.0
+offset_top = -307.34015
+offset_right = 197.0
+offset_bottom = -262.34015
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "ELES ESTÃO CHEGANDO..."

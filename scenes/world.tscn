@@ -8,10 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://tr760mbicesd" path="res://scenes/gameover.tscn" id="6_qfnet"]
 [ext_resource type="Script" uid="uid://bela3h6qtmv8q" path="res://scripts/day_night_manager.gd" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://bmljroq8rg5f0" path="res://scenes/Comerciante.tscn" id="8_q5onr"]
-[ext_resource type="Script" uid="uid://b7l21p0e0s2tg" path="res://scenes/ovelha_spawner.gd" id="8_w7kh3"]
+[ext_resource type="Script" uid="uid://b7l21p0e0s2tg" path="res://scripts/ovelha_spawner.gd" id="8_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://bk2lm74urvul5" path="res://scenes/ovelha.tscn" id="9_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://bu3tbylv6mxnx" path="res://assets/animals/ovelhabranca.png" id="10_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://3u6sg6ve5ee0" path="res://assets/animals/ovelhanegra.png" id="11_q5onr"]
+[ext_resource type="PackedScene" uid="uid://ck1xrycmmymv0" path="res://scenes/HUD.tscn" id="13_jhx03"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
 texture = ExtResource("1_rwgxs")
@@ -38,6 +39,7 @@ y_sort_enabled = true
 [node name="celeiro" parent="." unique_id=2136815250 instance=ExtResource("2_rwgxs")]
 y_sort_enabled = true
 position = Vector2(1010.74243, 576.27704)
+vida_maxima = 1000
 
 [node name="DefenseSlots" type="Node2D" parent="." unique_id=998561118]
 
@@ -72,7 +74,7 @@ wave_manager = NodePath("../WaveManager")
 
 [node name="DayNightManager" type="Node" parent="." unique_id=866987794 node_paths=PackedStringArray("escuridao", "wave_manager", "ponto_comerciante")]
 script = ExtResource("7_7r4gi")
-duracao_dia = 15.0
+duracao_dia = 3.0
 escuridao = NodePath("../Escuridao")
 wave_manager = NodePath("../WaveManager")
 cor_noite = Color(0.50614774, 0.36131042, 0.8088074, 1)
@@ -89,3 +91,8 @@ ovelhas_por_dia = 4
 
 [node name="ponto_comerciante" type="Marker2D" parent="." unique_id=831703269]
 position = Vector2(1506.2035, 1252.3191)
+
+[node name="Hud" parent="." unique_id=607482902 node_paths=PackedStringArray("jogador", "celeiro", "day_night") instance=ExtResource("13_jhx03")]
+jogador = NodePath("../Player")
+celeiro = NodePath("../celeiro")
+day_night = NodePath("../DayNightManager")
