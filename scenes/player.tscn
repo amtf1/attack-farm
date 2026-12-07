@@ -35,13 +35,17 @@ position_smoothing_enabled = true
 position = Vector2(0, -89)
 
 [node name="AreaFacao" type="Area2D" parent="PivoFacao" unique_id=2013548977]
-position = Vector2(3, 1)
+light_mask = 5
+visibility_layer = 5
+position = Vector2(83, 0)
+collision_layer = 5
+collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PivoFacao/AreaFacao" unique_id=1126250316]
-position = Vector2(75, -84)
+position = Vector2(-0.50001526, 0)
 shape = SubResource("CircleShape2D_tx7wi")
 
 [node name="Golpe" type="Sprite2D" parent="PivoFacao/AreaFacao" unique_id=587357751]
-position = Vector2(73.5, -84.99999)
+position = Vector2(-0.50000024, -1)
 scale = Vector2(0.7109375, 0.6875)
 texture = ExtResource("3_qhqgy")
