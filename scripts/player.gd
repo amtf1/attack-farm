@@ -4,6 +4,7 @@ signal vida_mudou(vida_atual, vida_maxima)
 signal jogador_morreu
 signal municao_mudou(municao)
 signal arma_mudou(arma)
+signal la_mudou(la)
 
 @export var speed: float = 200.0
 @export var vida_maxima: int = 100
@@ -25,6 +26,7 @@ var tempo_golpe: float = 0.0
 var tempo_tiro: float = 0.0
 var municao: int
 var arma_atual: String = "facao"
+var la: int = 0
 
 @onready var indicador = get_node_or_null("HealthBar")
 @onready var sprite = $Sprite2D
@@ -118,6 +120,17 @@ func ganhar_municao(quantidade: int):
 	municao_mudou.emit(municao)
 	print("Munição: ", municao)
 
+func ganhar_la(quantidade: int):
+	la += quantidade
+	la_mudou.emit(la)
+	print("Lã: ", la)
+
+func gastar_la(quantidade: int) -> bool:
+	if la < quantidade:
+		return false
+	la -= quantidade
+	la_mudou.emit(la)
+	return true
 
 func levar_dano(quantidade: int):
 	if morto or invencivel:
