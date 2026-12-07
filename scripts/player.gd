@@ -125,6 +125,7 @@ func _ao_terminar_animacao_arma():
 
 
 func golpear():
+	tocar("SomGolpe")
 	tempo_golpe = tempo_entre_golpes
 
 	for corpo in area_facao.get_overlapping_bodies():
@@ -136,6 +137,7 @@ func golpear():
 
 
 func atirar():
+	tocar("SomTiro")
 	if municao <= 0:
 		print("Sem munição!")
 		return
@@ -212,3 +214,18 @@ func morrer():
 		arma_visual.visible = false
 	jogador_morreu.emit()
 	print("Jogador morreu!")
+	
+# toca um som filho deste nó, se ele existir
+func tocar(nome: String):
+	var som = get_node_or_null(nome)
+	if som:
+		som.pitch_scale = randf_range(0.9, 1.1)
+		som.play()
+# chamado ao amanhecer: vida volta a 100%
+func curar_total():
+	if morto:
+		return
+	vida_atual = vida_maxima
+	if indicador:
+		indicador.value = vida_atual
+	vida_mudou.emit(vida_atual, vida_maxima)

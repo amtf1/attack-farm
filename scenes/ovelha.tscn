@@ -8,6 +8,8 @@
 size = Vector2(140.5, 61)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1631460056]
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_k2x5w")
 velocidade_seguindo = 250.0
 distancia_para_seguir = 250.0

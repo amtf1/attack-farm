@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="attack-farm"
-run/main_scene="uid://ogl4tn68iim7"
+run/main_scene="uid://bu7nxa4hyje40"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

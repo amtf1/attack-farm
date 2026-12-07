@@ -38,6 +38,7 @@ func _process(_delta):
 
 
 func comprar():
+	tocar("fala")
 	if jogador_perto.gastar_la(preco):
 		jogador_perto.ganhar_municao(balas_por_compra)
 		atualizar_aviso()
@@ -58,3 +59,8 @@ func ir_embora():
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.6)
 	tween.tween_callback(queue_free)
+# toca um som filho deste nó, se ele existir
+func tocar(nome: String):
+	var som = get_node_or_null(nome)
+	if som:
+		som.play()

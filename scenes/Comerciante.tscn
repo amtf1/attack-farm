@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://lyqyr6qcurgy" path="res://scripts/comerciante.gd" id="1_c4dgv"]
 [ext_resource type="Texture2D" uid="uid://2f0op1ixo28o" path="res://assets/characters/comerciante/carro.png" id="2_5i11d"]
 [ext_resource type="Texture2D" uid="uid://dqhpdbcnbdtio" path="res://assets/characters/comerciante/comerciante.png" id="3_3nv82"]
+[ext_resource type="AudioStream" uid="uid://doplspu83hxyh" path="res://assets/audio/efeitos sonoros/comerciante.mp3" id="4_3nv82"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
 size = Vector2(539, 201.99998)
@@ -40,3 +41,6 @@ texture = ExtResource("3_3nv82")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=884168330]
 position = Vector2(1.5, -52.5)
 shape = SubResource("RectangleShape2D_tx7wi")
+
+[node name="fala" type="AudioStreamPlayer2D" parent="." unique_id=1887945403]
+stream = ExtResource("4_3nv82")

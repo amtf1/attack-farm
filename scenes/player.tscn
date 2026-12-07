@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://c1dk4d8m10lrc" path="res://assets/characters/player/idle/golpe/sprite3.png" id="6_smehm"]
 [ext_resource type="Texture2D" uid="uid://37jno7ykuvea" path="res://assets/characters/player/idle/golpe/faca.png" id="7_smehm"]
 [ext_resource type="Texture2D" uid="uid://du0li7k6bhpih" path="res://assets/characters/player/idle/golpe/arma.png" id="8_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://da47bm1g21a84" path="res://assets/audio/efeitos sonoros/espada.mp3" id="10_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://deowlbd7synwb" path="res://assets/audio/efeitos sonoros/tiro.mp3" id="11_3v2ag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(103, 26)
@@ -72,13 +74,13 @@ position_smoothing_enabled = true
 position = Vector2(0, -89)
 
 [node name="Golpe" type="AnimatedSprite2D" parent="PivoFacao" unique_id=1691623940]
-position = Vector2(91.00001, 2.861023e-06)
+position = Vector2(92, 5.000003)
 scale = Vector2(0.97811645, 0.9664284)
 sprite_frames = SubResource("SpriteFrames_6bl4t")
 animation = &"pistola"
 
 [node name="PontaArma" type="Marker2D" parent="PivoFacao" unique_id=986743996]
-position = Vector2(151, -20)
+position = Vector2(152, -15)
 
 [node name="AreaFacao" type="Area2D" parent="PivoFacao" unique_id=2013548977]
 light_mask = 5
@@ -92,3 +94,9 @@ position = Vector2(16, 0)
 shape = SubResource("CircleShape2D_tx7wi")
 
 [node name="Balanco" parent="." unique_id=1582637839 instance=ExtResource("5_qlg0r")]
+
+[node name="SomGolpe" type="AudioStreamPlayer2D" parent="." unique_id=720831518]
+stream = ExtResource("10_d2wvv")
+
+[node name="SomTiro" type="AudioStreamPlayer2D" parent="." unique_id=2016168107]
+stream = ExtResource("11_3v2ag")

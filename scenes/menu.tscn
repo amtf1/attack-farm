@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bu7nxa4hyje40"]
+
+[ext_resource type="Script" uid="uid://cmar0bc0chknc" path="res://scripts/menu.gd" id="1_con2f"]
+[ext_resource type="Texture2D" uid="uid://dnq3eg62xh8b0" path="res://assets/environment/fundo_menu.png" id="2_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://bs2s7ldpcxulh" path="res://assets/environment/como_jogar.png" id="3_4ytvr"]
+
+[sub_resource type="FontVariation" id="FontVariation_77yxr"]
+
+[node name="Menu" type="Control" unique_id=141195310]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_con2f")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=1583879165]
+layout_mode = 0
+offset_left = -68.80005
+offset_right = 1799.576
+offset_bottom = 1050.9615
+texture = ExtResource("2_mhnvy")
+
+[node name="Titulo" type="Label" parent="." unique_id=441189087]
+layout_mode = 0
+offset_left = 658.8082
+offset_top = 123.65498
+offset_right = 1089.8082
+offset_bottom = 211.65498
+theme_override_fonts/font = SubResource("FontVariation_77yxr")
+theme_override_font_sizes/font_size = 64
+text = "ATTACK FARM"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="." unique_id=264450278]
+layout_mode = 0
+offset_left = 736.98376
+offset_top = 225.34256
+offset_right = 1005.98376
+offset_bottom = 270.34256
+theme_override_font_sizes/font_size = 32
+text = "A Última Fazenda"
+horizontal_alignment = 1
+
+[node name="Botoes" type="VBoxContainer" parent="." unique_id=1509843193]
+layout_mode = 0
+offset_left = 673.19324
+offset_top = 316.15167
+offset_right = 1097.1932
+offset_bottom = 740.1517
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Jogar" type="Button" parent="Botoes" unique_id=769993203]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "JOGAR
+"
+
+[node name="ComoJogar" type="Button" parent="Botoes" unique_id=77293010]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "COMO JOGAR"
+
+[node name="Sair" type="Button" parent="Botoes" unique_id=1603682760]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SAIR"
+
+[node name="TelaComoJogar" type="TextureRect" parent="." unique_id=493832527]
+layout_mode = 0
+offset_left = 2.703247
+offset_top = 57.124725
+offset_right = 1676.7927
+offset_bottom = 998.8002
+texture = ExtResource("3_4ytvr")
+
+[node name="Voltar" type="Button" parent="TelaComoJogar" unique_id=1219448379]
+layout_mode = 0
+offset_left = 1220.8
+offset_top = 29.600014
+offset_right = 1606.3999
+offset_bottom = 125.60001
+theme_override_font_sizes/font_size = 64
+text = "VOLTAR"

@@ -2,15 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dy4n0pv0nl1ps" path="res://scripts/celeiro.gd" id="1_f5885"]
 [ext_resource type="Texture2D" uid="uid://dko1qx5hcd1w0" path="res://assets/environment/celeiro.png" id="2_f5885"]
+[ext_resource type="Texture2D" uid="uid://b0yf54fnxed26" path="res://assets/environment/celeiro_aberto.png" id="2_wvmnl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bl4t"]
 size = Vector2(448.8, 204.14227)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6bl4t"]
-radius = 228.32553
+radius = 152.19398
 
 [node name="celeiro" type="StaticBody2D" unique_id=2136815250 groups=["celeiro"]]
 script = ExtResource("1_f5885")
+textura_aberto = ExtResource("2_wvmnl")
+textura_fechado = ExtResource("2_f5885")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1316081681]
 y_sort_enabled = true
@@ -29,6 +32,9 @@ offset_bottom = -267.48047
 
 [node name="AreaResgate" type="Area2D" parent="." unique_id=1970071830]
 position = Vector2(0, 236.19208)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaResgate" unique_id=1764361375]
+position = Vector2(-1.1712646, 58.564026)
 shape = SubResource("CircleShape2D_6bl4t")
