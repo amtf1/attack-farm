@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Attack Farm — A Última Fazenda</title>
-<meta name="description" content="Jogo 2D top-down de sobrevivência feito em Godot, inspirado em Eu Sou a Lenda. Proteja o celeiro das ondas de lobos infectados.">
+<meta name="description" content="Jogo 2D top-down de sobrevivência feito em Godot, inspirado em Eu Sou a Lenda. Resgate ovelhas de dia e defenda o celeiro dos lobos à noite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -228,6 +228,25 @@
     .cena .lobo-esq, .cena .lobo-dir, .cena .fazendeiro { height: 90px; }
     .lua { width: 70px; height: 70px; top: 30px; right: 8%; }
   }
+
+  .galeria { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 22px; }
+  .galeria .moldura:first-child { grid-row: span 2; }
+  .galeria .moldura { transform: none; }
+  .galeria .moldura:nth-child(2) { transform: rotate(.8deg); }
+  .galeria .moldura:nth-child(3) { transform: rotate(-.8deg); }
+  .galeria img { width: 100%; height: 100%; object-fit: cover; }
+  .ciclo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 10px; }
+  .fase { border-radius: 16px; padding: 26px; border: 3px solid var(--tinta); box-shadow: 6px 6px 0 rgba(0,0,0,.45); color: var(--tinta); }
+  .fase h3 { font-size: 26px; margin-bottom: 10px; }
+  .fase p { font-size: 16px; }
+  .fase.dia { background: #f6e7a8; }
+  .fase.noite { background: #b9a9d6; }
+  .fase.loja { background: #e9c9a0; }
+  .card .imagem.duas { gap: 10px; }
+  .card .imagem.duas img { max-height: 150px; max-width: 48%; }
+  .controles .teclas { flex-wrap: nowrap; }
+  .controles kbd { min-width: 38px; height: 40px; font-size: 18px; padding: 0 8px; }
+  @media (max-width: 800px) { .galeria { grid-template-columns: 1fr; } .galeria .moldura:first-child { grid-row: auto; } }
 </style>
 </head>
 <body>
@@ -256,10 +275,10 @@
       <a class="btn btn-principal" href="https://github.com/amtf1/attack-farm/releases/latest">⬇ Baixar para Windows</a>
       <a class="btn btn-secundario" href="https://github.com/amtf1/attack-farm">Ver no GitHub</a>
     </div>
-    <p class="aviso-download">Extraia o .zip e abra o AttackFarm.exe. Se o Windows avisar “aplicativo não reconhecido”, clique em <em>Mais informações → Executar assim mesmo</em>.</p>
+    <p class="aviso-download">Extraia o .zip e abra o executável. Se o Windows avisar “aplicativo não reconhecido”, clique em <em>Mais informações → Executar assim mesmo</em>.</p>
   </div>
   <div class="cena">
-    <img class="lobo-esq" src="img/lobo.png" alt="Lobo infectado">
+    <img class="lobo-esq" src="img/ovelhabranca.png" alt="Ovelha branca" style="height:110px">
     <img class="celeiro" src="img/celeiro.png" alt="O celeiro">
     <img class="fazendeiro" src="img/player.png" alt="O fazendeiro">
     <img class="lobo-dir" src="img/lobo.png" alt="Lobo infectado">
@@ -269,12 +288,13 @@
 
 <section id="gameplay" class="gameplay">
   <div class="container">
-    <h2 class="titulo-secao">Eles estão <span>cercando</span> o celeiro</h2>
-    <p class="intro-secao">Um jogo 2D top-down de sobrevivência em que cada onda é maior que a anterior. Até onde você aguenta?</p>
-    <div class="moldura">
-      <img src="img/gameplay.png" alt="Captura de tela: três lobos infectados atacam o celeiro enquanto o fazendeiro defende">
+    <h2 class="titulo-secao">De dia você <span>resgata</span>. À noite você <span>resiste</span>.</h2>
+    <p class="intro-secao">Um jogo 2D top-down de sobrevivência em que cada noite é mais difícil que a anterior. Até onde você aguenta?</p>
+    <div class="galeria">
+      <div class="moldura"><img src="img/noite.png" alt="À noite, lobos infectados cercam o fazendeiro perto do celeiro"></div>
+      <div class="moldura"><img src="img/ovelhas_jogo.png" alt="De dia, ovelhas seguem o fazendeiro até o celeiro"></div>
+      <div class="moldura"><img src="img/comerciante_jogo.png" alt="O comerciante misterioso troca lã por balas"></div>
     </div>
-    <p class="legenda">Lobos infectados avançando sobre o celeiro.</p>
   </div>
 </section>
 
@@ -283,11 +303,11 @@
     <div class="historia-texto">
       <h2 class="titulo-secao">A <span>história</span></h2>
       <p>Uma epidemia devastou a região. Os animais da floresta foram infectados e se tornaram criaturas agressivas, que atacam tudo o que ainda está vivo.</p>
-      <p>Um fazendeiro isolado transformou sua propriedade no último refúgio dos animais sadios. Sem ajuda e sem para onde fugir, ele defende o celeiro com o que tem: um facão e uma pistola com poucas balas.</p>
-      <p>Inspirado em <strong>Eu Sou a Lenda</strong>, de Richard Matheson, o jogo explora o isolamento, a preparação para o ataque e a pergunta que move o livro: quando o mundo inteiro mudou, quem é o verdadeiro monstro?</p>
+      <p>Um fazendeiro isolado transformou sua propriedade no último refúgio dos animais sadios. De dia, ele percorre o campo procurando ovelhas perdidas. À noite, fecha o celeiro e defende o que salvou com um facão e uma pistola de poucas balas.</p>
+      <p>Inspirado em <strong>Eu Sou a Lenda</strong>, de Richard Matheson, o jogo explora o isolamento, a rotina de preparação durante o dia e a ameaça que volta toda noite.</p>
     </div>
     <div class="citacao">
-      Ele está sozinho, cercado, e só precisa resistir mais uma onda. E depois mais outra.
+      Ele está sozinho, cercado, e só precisa resistir mais uma noite. E depois mais outra.
       <strong>— A premissa de Attack Farm</strong>
     </div>
   </div>
@@ -299,41 +319,32 @@
     <p class="intro-secao">Controles simples, decisões rápidas: lutar de perto ou gastar munição?</p>
 
     <div class="controles">
-      <div class="controle">
-        <div class="teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
-        <p>Mover</p>
+      <div class="controle"><div class="teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><p>Andar</p></div>
+      <div class="controle"><div class="teclas"><kbd>🖱</kbd></div><p>Mirar com o mouse</p></div>
+      <div class="controle"><div class="teclas"><kbd>Clique</kbd></div><p>Atacar</p></div>
+      <div class="controle"><div class="teclas"><kbd>1</kbd><kbd>2</kbd></div><p>Facão / Pistola</p></div>
+      <div class="controle"><div class="teclas"><kbd>E</kbd></div><p>Negociar</p></div>
+    </div>
+
+    <div class="ciclo" style="margin-top:40px">
+      <div class="fase dia">
+        <h3>☀ De dia</h3>
+        <p>Encontre as ovelhas no campo e leve-as até a porta do celeiro. Cada ovelha salva vale <strong>2 lãs</strong> e produz <strong>+1 lã</strong> a cada manhã.</p>
       </div>
-      <div class="controle">
-        <div class="teclas"><kbd>🖱</kbd></div>
-        <p>Mirar com o mouse</p>
+      <div class="fase noite">
+        <h3>☾ À noite</h3>
+        <p>O celeiro fecha e os lobos infectados atacam pelos quatro lados. Mate todos para o dia amanhecer. Vida e celeiro se recuperam de manhã.</p>
       </div>
-      <div class="controle">
-        <div class="teclas"><kbd>Clique</kbd></div>
-        <p>Atacar</p>
-      </div>
-      <div class="controle">
-        <div class="teclas"><kbd>1</kbd><kbd>2</kbd></div>
-        <p>Facão / Pistola</p>
+      <div class="fase loja">
+        <h3>$ Comerciante</h3>
+        <p>A cada 5 noites, um comerciante misterioso estaciona perto do celeiro. Aperte <strong>E</strong> para trocar <strong>3 lãs por 8 balas</strong>.</p>
       </div>
     </div>
 
     <div class="regras">
-      <div class="regra">
-        <div class="icone">🐺</div>
-        <div><h3>Ondas crescentes</h3><p>Os lobos surgem pelos quatro lados da fazenda, e cada onda traz mais inimigos.</p></div>
-      </div>
-      <div class="regra">
-        <div class="icone">🏚️</div>
-        <div><h3>Defenda o celeiro</h3><p>Ele é o alvo principal. Se for destruído, o jogo acaba.</p></div>
-      </div>
-      <div class="regra">
-        <div class="icone">🎯</div>
-        <div><h3>Chame a atenção</h3><p>Chegue perto e os lobos largam o celeiro para vir atrás de você.</p></div>
-      </div>
-      <div class="regra">
-        <div class="icone">💀</div>
-        <div><h3>Fim de jogo</h3><p>Se o fazendeiro cair ou o celeiro for destruído. O objetivo é chegar à maior onda possível.</p></div>
-      </div>
+      <div class="regra"><div class="icone">🐺</div><div><h3>Noites crescentes</h3><p>Cada noite traz mais lobos que a anterior.</p></div></div>
+      <div class="regra"><div class="icone">🎯</div><div><h3>Chame a atenção</h3><p>Chegue perto e os lobos largam o celeiro para vir atrás de você.</p></div></div>
+      <div class="regra"><div class="icone">💀</div><div><h3>Fim de jogo</h3><p>Se o fazendeiro cair ou o celeiro for destruído.</p></div></div>
     </div>
   </div>
 </section>
@@ -345,27 +356,28 @@
     <div class="cards">
       <div class="card">
         <div class="imagem"><img src="img/player.png" alt="O fazendeiro"></div>
-        <div class="corpo">
-          <h3>O Fazendeiro</h3>
-          <p>O último homem da região. Teimoso, bigodudo e decidido a não abandonar a fazenda.</p>
-          <div class="stats"><span class="stat verde">100 de vida</span><span class="stat">Facão + pistola</span></div>
-        </div>
+        <div class="corpo"><h3>O Fazendeiro</h3><p>O último homem da região. Teimoso, bigodudo e decidido a não abandonar a fazenda.</p>
+          <div class="stats"><span class="stat verde">100 de vida</span><span class="stat">Facão + pistola</span></div></div>
       </div>
       <div class="card">
         <div class="imagem"><img src="img/lobo.png" alt="Lobo infectado"></div>
-        <div class="corpo">
-          <h3>Lobo Infectado</h3>
-          <p>Lento, mas não desiste. Vai direto para o celeiro e ataca qualquer um que chegue perto.</p>
-          <div class="stats"><span class="stat roxo">50 de vida</span><span class="stat vermelho">10 por mordida</span></div>
-        </div>
+        <div class="corpo"><h3>Lobo Infectado</h3><p>Ataca o celeiro em bando e persegue quem chegar perto.</p>
+          <div class="stats"><span class="stat roxo">50 de vida</span><span class="stat vermelho">10 por mordida</span></div></div>
+      </div>
+      <div class="card">
+        <div class="imagem duas"><img src="img/ovelhabranca.png" alt="Ovelha branca"><img src="img/ovelhanegra.png" alt="Ovelha negra"></div>
+        <div class="corpo"><h3>As Ovelhas</h3><p>Vagam pelo campo durante o dia. Chegue perto e elas te seguem até o celeiro.</p>
+          <div class="stats"><span class="stat verde">2 lãs ao salvar</span><span class="stat">+1 lã por dia</span></div></div>
+      </div>
+      <div class="card">
+        <div class="imagem duas"><img src="img/carro.png" alt="Caminhonete do comerciante"><img src="img/comerciante.png" alt="O comerciante"></div>
+        <div class="corpo"><h3>O Comerciante</h3><p>Ninguém sabe de onde vem. Aparece a cada 5 noites e só aceita lã.</p>
+          <div class="stats"><span class="stat">3 lãs = 8 balas</span></div></div>
       </div>
       <div class="card">
         <div class="imagem"><img src="img/celeiro.png" alt="O celeiro"></div>
-        <div class="corpo">
-          <h3>O Celeiro</h3>
-          <p>O último refúgio dos animais sadios. É o que os lobos querem e o que você precisa proteger.</p>
-          <div class="stats"><span class="stat verde">100 de resistência</span></div>
-        </div>
+        <div class="corpo"><h3>O Celeiro</h3><p>O último refúgio dos animais sadios. Aberto de dia, trancado à noite.</p>
+          <div class="stats"><span class="stat verde">100 de resistência</span></div></div>
       </div>
     </div>
   </div>
@@ -379,7 +391,7 @@
       <table class="tabela">
         <tr><th>Arma</th><th>Dano</th><th>Intervalo</th><th>Característica</th></tr>
         <tr><td>🔪 Facão</td><td>25</td><td>0,6 s</td><td>Ilimitado, mas exige chegar perto</td></tr>
-        <tr><td>🔫 Pistola</td><td>20</td><td>0,4 s</td><td>Acerta de longe; 24 balas iniciais</td></tr>
+        <tr><td>🔫 Pistola</td><td>20</td><td>0,4 s</td><td>Acerta de longe; 24 balas iniciais, mais com o comerciante</td></tr>
       </table>
     </div>
   </div>
@@ -393,25 +405,27 @@
       <div>
         <h3 style="font-size:24px;margin-bottom:12px">Sistemas implementados</h3>
         <ul>
-          <li>Movimentação top-down com câmera suave e colisão</li>
-          <li>Ordenação de profundidade (Y-Sort)</li>
-          <li>Vida do jogador e do celeiro comunicada por sinais</li>
-          <li>Inimigos que escolhem o alvo e atacam</li>
-          <li>Combate corpo a corpo e à distância, com troca de armas</li>
-          <li>Ondas crescentes saindo de quatro pontos de surgimento</li>
-          <li>Tela de fim de jogo com reinício</li>
+          <li>Menu inicial e tela de “Como jogar”</li>
+          <li>Ciclo de dia e noite com transição de cor e música</li>
+          <li>Resgate de ovelhas (vagando → seguindo → resgatada)</li>
+          <li>Economia de lã e comerciante a cada 5 noites</li>
+          <li>Combate corpo a corpo e à distância, com armas animadas</li>
+          <li>Inimigos que se espalham e escolhem o alvo</li>
+          <li>HUD, efeitos sonoros e tela de fim de jogo</li>
         </ul>
       </div>
       <div>
         <h3 style="font-size:24px;margin-bottom:12px">Arquitetura</h3>
 <pre><span class="n">World</span> <span class="c">(Y-Sort)</span>
-├── Ground        <span class="c"># chão em tiles</span>
-├── <span class="n">celeiro</span>       <span class="c"># vida + sinal celeiro_derrubado</span>
-├── SpawnPoints   <span class="c"># 4 pontos de surgimento</span>
-├── <span class="n">Player</span>        <span class="c"># movimento, vida, armas</span>
-├── <span class="n">WaveManager</span>   <span class="c"># cria as ondas</span>
-└── <span class="n">GameOver</span>      <span class="c"># escuta os sinais</span></pre>
-        <p class="nota-arq">O jogador e o celeiro apenas <em>avisam</em> quando caem, por meio de sinais. Quem decide encerrar a partida é a cena GameOver. Jogador, celeiro e inimigos compartilham a mesma função <code>levar_dano()</code>, então qualquer ataque funciona em qualquer alvo.</p>
+├── <span class="n">celeiro</span>          <span class="c"># vida, porta, resgate</span>
+├── <span class="n">Player</span>           <span class="c"># movimento, vida, armas</span>
+├── <span class="n">DayNightManager</span>  <span class="c"># ciclo e comerciante</span>
+├── <span class="n">WaveManager</span>      <span class="c"># noites de lobos</span>
+├── <span class="n">OvelhaSpawner</span>    <span class="c"># ovelhas a cada dia</span>
+├── <span class="n">Musica</span>           <span class="c"># trilha dia/noite</span>
+├── <span class="n">HUD</span>              <span class="c"># interface</span>
+└── <span class="n">GameOver</span>         <span class="c"># fim de partida</span></pre>
+        <p class="nota-arq">Os sistemas conversam por <strong>sinais</strong>: o DayNightManager avisa quando amanhece ou anoitece, e cada sistema decide o que fazer. Jogador, celeiro e inimigos compartilham a mesma função <code>levar_dano()</code>, então qualquer ataque funciona em qualquer alvo.</p>
       </div>
     </div>
   </div>
@@ -421,7 +435,9 @@
   <div class="container">
     <h2 class="titulo-secao">Créditos</h2>
     <p class="nome">Anthony Figarella</p>
-    <p>Desenvolvimento, game design e arte. Todos os sprites foram desenhados à mão no Photoshop.</p>
+    <p>Desenvolvimento, game design e arte. Todos os personagens e cenários foram desenhados à mão no Photoshop.</p>
+    <p><strong>Música:</strong> “Pack música de Horror / Suspenso / Terror 2023”, por Kebjdart (itch.io), livre de copyright com créditos — <a href="https://chevee.itch.io/pack-msica-de-horror-suspenso-terror-2023">página do pack</a></p>
+    <p><strong>Música:</strong> “Negocio Simple Música”, por negociosimplepy (itch.io) — <a href="https://negociosimplepy.itch.io/negocio-simple-musica">página do pack</a></p>
     <p>Feito com <a href="https://godotengine.org">Godot Engine 4</a>.</p>
     <div class="botoes">
       <a class="btn btn-principal" href="https://github.com/amtf1/attack-farm/releases/latest">⬇ Baixar o jogo</a>
