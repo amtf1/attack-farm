@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://bu3tbylv6mxnx" path="res://assets/animals/ovelhabranca.png" id="10_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://3u6sg6ve5ee0" path="res://assets/animals/ovelhanegra.png" id="11_q5onr"]
 [ext_resource type="PackedScene" uid="uid://ck1xrycmmymv0" path="res://scenes/HUD.tscn" id="13_jhx03"]
+[ext_resource type="Script" uid="uid://b0kv3cut0ldqo" path="res://scripts/musica.gd" id="14_7t5mc"]
+[ext_resource type="AudioStream" uid="uid://demoodye4yd4r" path="res://assets/audio/musicas/01_calma_productiva.wav" id="15_lakw3"]
+[ext_resource type="AudioStream" uid="uid://diag0yg2po0uj" path="res://assets/audio/musicas/noite.mp3" id="16_pm21f"]
+[ext_resource type="AudioStream" uid="uid://bys6vpcojrhl6" path="res://assets/audio/efeitos sonoros/uivo.mp3" id="17_2lf6f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
 texture = ExtResource("1_rwgxs")
@@ -39,7 +43,6 @@ y_sort_enabled = true
 [node name="celeiro" parent="." unique_id=2136815250 instance=ExtResource("2_rwgxs")]
 y_sort_enabled = true
 position = Vector2(1010.74243, 576.27704)
-vida_maxima = 1000
 
 [node name="DefenseSlots" type="Node2D" parent="." unique_id=998561118]
 
@@ -95,3 +98,10 @@ position = Vector2(1506.2035, 1252.3191)
 jogador = NodePath("../Player")
 celeiro = NodePath("../celeiro")
 day_night = NodePath("../DayNightManager")
+
+[node name="musica" type="Node" parent="." unique_id=66466966 node_paths=PackedStringArray("day_night")]
+script = ExtResource("14_7t5mc")
+day_night = NodePath("../DayNightManager")
+musica_dia = ExtResource("15_lakw3")
+musica_noite = ExtResource("16_pm21f")
+som_anoitecer = ExtResource("17_2lf6f")

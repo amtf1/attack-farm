@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://da47bm1g21a84"
+path="res://.godot/imported/espada.mp3-ec633299462856bcc9ea1dc3ccf08241.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/efeitos sonoros/espada.mp3"
+dest_files=["res://.godot/imported/espada.mp3-ec633299462856bcc9ea1dc3ccf08241.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -117,3 +117,8 @@ func calcular_separacao() -> Vector2:
 			# quanto mais perto, mais forte o empurrão
 			empurrao += (global_position - outro.global_position).normalized() * (1.0 - distancia / distancia_separacao)
 	return empurrao * forca_separacao
+# toca um som filho deste nó, se ele existir
+func tocar(nome: String):
+	var som = get_node_or_null(nome)
+	if som:
+		som.play()

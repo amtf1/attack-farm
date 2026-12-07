@@ -43,6 +43,7 @@ func comecar_dia():
 	print("☀ Dia %d" % dia_atual)
 
 	if dia_atual > 1:
+		restaurar_fazenda()
 		produzir_la()
 		# depois da onda 5, 10, 15...
 		if (dia_atual - 1) % intervalo_comerciante == 0:
@@ -80,6 +81,14 @@ func chamar_comerciante():
 	comerciante.global_position = ponto_comerciante.global_position
 	print("O comerciante misterioso chegou!")
 
+# a cada amanhecer, celeiro e fazendeiro voltam com vida cheia
+func restaurar_fazenda():
+	var celeiro = get_tree().get_first_node_in_group("celeiro")
+	var jogador = get_tree().get_first_node_in_group("jogador")
+	if celeiro and celeiro.has_method("restaurar"):
+		celeiro.restaurar()
+	if jogador and jogador.has_method("curar_total"):
+		jogador.curar_total()
 
 func mudar_cor(cor: Color):
 	if escuridao:

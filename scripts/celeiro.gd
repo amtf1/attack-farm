@@ -38,3 +38,8 @@ func guardar_animal():
 func _ao_entrar_na_area(corpo):
 	if corpo.is_in_group("ovelhas") and corpo.estado == corpo.Estado.SEGUINDO:
 		corpo.resgatar()
+# chamado ao amanhecer: celeiro volta a 100%
+func restaurar():
+	vida_atual = vida_maxima
+	indicador.value = vida_atual
+	vida_mudou.emit(vida_atual, vida_maxima)
